@@ -1,9 +1,10 @@
 'use client';
+import Icon from './Icon';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment } from 'react';
-import { PROJ } from '@/lib/data';
+import { PROJ, projectPath, projectPoster } from '@/lib/data';
 import VideoModal from './VideoModal';
 
 const COLORS = ['#e7e4fb', '#e7eddf', '#ffe3d5', '#dfe9ed', '#ece9df', '#f5dded', '#dae4ed'];
@@ -12,12 +13,13 @@ const FILTERS = [
   { key: 'd2c-meta', label: 'D2C / Meta Ads' },
   { key: 'ugc', label: 'UGC' },
   { key: 'brand-stories', label: 'Brand Stories' },
+  { key: 'creator', label: 'Creator & Explainers' },
   { key: 'youtube-long', label: 'YouTube / Long Form' },
 ];
 
 function ProjectCard({ project, index, onPlay, selected = false }) {
   const categories = project.tags.filter(Boolean).join(' · ');
-  const posterSrc = project.poster || `/images/work-${project.y}.jpg`;
+  const posterSrc = projectPoster(project);
 
   return (
     <article
@@ -50,10 +52,13 @@ function ProjectCard({ project, index, onPlay, selected = false }) {
         </div>
         <span className="work-play"><span className="small-play" aria-hidden="true" /></span>
         <span className="work-poster-caption">A NIRAJ SHARMA EDIT</span>
+        {project.results?.[0] && (
+          <span className="work-result">{project.results[0].value} <small>{project.results[0].label}</small></span>
+        )}
       </button>
       <div className="work-card-bottom">
         <div>
-          <h3>{project.t}</h3>
+          <h3><Link href={projectPath(project)}>{project.t}</Link></h3>
           <p>{categories}</p>
         </div>
         <a
@@ -63,7 +68,7 @@ function ProjectCard({ project, index, onPlay, selected = false }) {
           aria-label={`Watch ${project.t} on YouTube`}
           className="work-outside"
         >
-          <i className="fab fa-youtube" aria-hidden="true" />
+          <Icon name="youtube" />
         </a>
       </div>
       {(project.purpose || project.contribution) && (
@@ -76,6 +81,7 @@ function ProjectCard({ project, index, onPlay, selected = false }) {
           ))}
         </dl>
       )}
+      <Link href={projectPath(project)} className="project-link" aria-label={`Project details: ${project.t}`}>Project details →</Link>
     </article>
   );
 }

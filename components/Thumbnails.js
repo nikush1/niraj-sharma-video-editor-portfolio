@@ -1,4 +1,5 @@
 'use client';
+import Icon from './Icon';
 import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
@@ -110,14 +111,14 @@ export default function Thumbnails() {
           onClick={e => { if (e.target === e.currentTarget) closeLB(); }}
         >
           <button ref={closeRef} type="button" className="lb-x" aria-label="Close image" onClick={closeLB}>
-            <i className="fas fa-times" aria-hidden="true" />
+            <Icon name="close" />
           </button>
           <div className="lb-nav">
             <button type="button" aria-label="Previous image" onClick={() => showLB(lbIndex - 1)}>
-              <i className="fas fa-chevron-left" aria-hidden="true" />
+              <Icon name="chevron-left" />
             </button>
             <button type="button" aria-label="Next image" onClick={() => showLB(lbIndex + 1)}>
-              <i className="fas fa-chevron-right" aria-hidden="true" />
+              <Icon name="chevron-right" />
             </button>
           </div>
           <Image

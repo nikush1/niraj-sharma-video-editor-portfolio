@@ -1,15 +1,30 @@
 'use client';
+import Icon from './Icon';
 import { useRef, useState } from 'react';
+import Link from 'next/link';
+import WhatsAppIcon from './WhatsAppIcon';
+import { sendGAEvent } from '@next/third-parties/google';
 
 const CONTACT_EMAIL = 'nirajsharma.work@gmail.com';
 const WHATSAPP_URL = 'https://wa.me/919693574910?text=Hi%20Niraj%2C%20I%20want%20to%20discuss%20video%20editing';
+const ENQUIRY_OPTIONS = [
+  { value: 'Project', label: 'One-off project' },
+  { value: 'Monthly retainer', label: 'Monthly editing' },
+  { value: 'Remote role', label: 'Hiring for a role' },
+];
+const NEXT_STEPS = [
+  'I read your brief and reply by email or WhatsApp with any questions.',
+  'We agree the scope, turnaround and revision rounds, then I send a quote.',
+  'For ongoing work, we can start with one paid trial edit to check the fit.',
+];
 const INITIAL_FORM = {
   name: '',
   email: '',
-  enquiryType: '',
+  enquiryType: 'Project',
   message: '',
   budget: '',
   website: '',
+  location: '',
   volume: '',
   deadline: '',
   companyTrap: '',
@@ -25,6 +40,7 @@ function makeMailto(form) {
     `Name: ${form.name}`,
     `Email: ${form.email}`,
     form.budget && `Budget: ${form.budget}`,
+    form.location && `Country / time zone: ${form.location}`,
     form.website && `Brand / company website: ${form.website}`,
     form.volume && `Video volume: ${form.volume}`,
     form.deadline && `Deadline / timing: ${form.deadline}`,
@@ -91,10 +107,13 @@ export default function Contact({ headingLevel = 'h2' }) {
       }
 
       if (response.ok && result.ok === true) {
+        try { sendGAEvent('event', 'generate_lead', { method: 'contact_form', enquiry_type: cleaned.enquiryType }); } catch { /* Analytics must never block the enquiry. */ }
         setSubmitted(true);
       } else if (result.error === 'validation_failed') {
         setErrors(result.fields || {});
         setFormError('Please review the highlighted fields and try again.');
+      } else if (result.error === 'rate_limited') {
+        setFormError('Too many enquiries were sent from this connection. Please wait a few minutes, or use the email or WhatsApp option below.');
       } else if (result.error === 'delivery_not_configured') {
         setFormError('Direct enquiry delivery is not configured yet. Your details are still here—use the email or WhatsApp fallback below.');
       } else {
@@ -130,16 +149,19 @@ export default function Contact({ headingLevel = 'h2' }) {
             <h2>For brands, agencies and hiring teams.</h2>
             <p>
               Need D2C ads, UGC edits or a reliable editor for your monthly creative?
-              Tell me what you&apos;re building. I&apos;m based in Delhi NCR, India,
-              and work with clients internationally.
+              Tell me what you&apos;re building. I&apos;m based in Delhi NCR, India (IST),
+              work in English and quote in your currency.
+              See <Link href="/remote-video-editor">how remote projects work</Link>.
             </p>
-            <p>
-              Open to project work, monthly retainers and remote video editing opportunities.
-              For an ongoing collaboration, we can start with a scoped paid trial.
-            </p>
+            <div className="ct-steps">
+              <h3>What happens next</h3>
+              <ol>
+                {NEXT_STEPS.map(step => <li key={step}>{step}</li>)}
+              </ol>
+            </div>
             <div className="ct-links">
               <a href={`mailto:${CONTACT_EMAIL}`} className="ct-link">
-                <span className="ct-icon" aria-hidden="true"><i className="fas fa-envelope" /></span>
+                <span className="ct-icon" aria-hidden="true"><Icon name="envelope" /></span>
                 <span>{CONTACT_EMAIL}</span>
               </a>
               <a
@@ -148,7 +170,7 @@ export default function Contact({ headingLevel = 'h2' }) {
                 rel="noopener noreferrer"
                 className="ct-link"
               >
-                <span className="ct-icon" aria-hidden="true"><i className="fab fa-linkedin-in" /></span>
+                <span className="ct-icon" aria-hidden="true"><Icon name="linkedin" /></span>
                 <span>linkedin.com/in/nirajsharmaeditor</span>
               </a>
               <a
@@ -157,12 +179,12 @@ export default function Contact({ headingLevel = 'h2' }) {
                 rel="noopener noreferrer"
                 className="ct-link"
               >
-                <span className="ct-icon" aria-hidden="true"><i className="fab fa-instagram" /></span>
+                <span className="ct-icon" aria-hidden="true"><Icon name="instagram" /></span>
                 <span>@itsnirajsharma</span>
               </a>
             </div>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="wa-btn">
-              <i className="fab fa-whatsapp" aria-hidden="true" />
+              <WhatsAppIcon size="1.15em" />
               Chat on WhatsApp
             </a>
           </div>
@@ -170,8 +192,8 @@ export default function Contact({ headingLevel = 'h2' }) {
           <div className="cf reveal">
             {submitted ? (
               <div className="contact-result" role="status" aria-live="polite">
-                <h3>Your enquiry was submitted.</h3>
-                <p>The email provider accepted your message. I’ll reply to the email address you provided.</p>
+                <h3>Thanks, your brief is in.</h3>
+                <p>I’ll reply to the email address you provided. If it’s urgent, message me on WhatsApp as well.</p>
                 <button type="button" className="btn btn-outline" onClick={startAnotherEnquiry}>Send another enquiry</button>
               </div>
             ) : (
@@ -200,27 +222,27 @@ export default function Contact({ headingLevel = 'h2' }) {
                   </div>
                 </div>
 
-                <div className="fg">
-                  <label htmlFor="f-enquiry">Enquiry type *</label>
-                  <select
-                    id="f-enquiry" name="enquiryType" className="fc" required
-                    value={form.enquiryType} onChange={handleChange}
-                    aria-invalid={Boolean(errors.enquiryType)}
-                    aria-describedby={errors.enquiryType ? 'f-enquiry-error' : undefined}
-                  >
-                    <option value="">Select an enquiry type</option>
-                    <option value="Project">A video editing project</option>
-                    <option value="Monthly retainer">A monthly editing retainer</option>
-                    <option value="Remote role">A remote video editing role</option>
-                  </select>
+                <fieldset className="fg enquiry-chips" aria-describedby={errors.enquiryType ? 'f-enquiry-error' : undefined}>
+                  <legend>What do you need? *</legend>
+                  <div className="chip-row">
+                    {ENQUIRY_OPTIONS.map(option => (
+                      <label className="chip" key={option.value}>
+                        <input
+                          type="radio" name="enquiryType" value={option.value}
+                          checked={form.enquiryType === option.value} onChange={handleChange}
+                        />
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                  </div>
                   {errors.enquiryType && <span className="field-error" id="f-enquiry-error">{errors.enquiryType}</span>}
-                </div>
+                </fieldset>
 
                 <div className="fg">
-                  <label htmlFor="f-message">Project description *</label>
+                  <label htmlFor="f-message">Tell me about the project *</label>
                   <textarea
                     id="f-message" name="message" className="fc" required maxLength={2000}
-                    placeholder="Share your goals, the footage you have and any creative references."
+                    placeholder="What are you promoting, what footage do you have, how many videos do you need and by when? Links to references help."
                     value={form.message} onChange={handleChange}
                     aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'f-message-error' : undefined}
                   />
@@ -231,11 +253,22 @@ export default function Contact({ headingLevel = 'h2' }) {
                   <label htmlFor="f-budget">Budget (optional)</label>
                   <input
                     type="text" id="f-budget" name="budget" className="fc"
-                    placeholder="Amount and currency, if known" maxLength={100}
+                    placeholder="e.g. $800 per video batch, £1,500 a month or ₹40,000" maxLength={100}
                     value={form.budget} onChange={handleChange}
                     aria-invalid={Boolean(errors.budget)} aria-describedby={errors.budget ? 'f-budget-error' : undefined}
                   />
                   {errors.budget && <span className="field-error" id="f-budget-error">{errors.budget}</span>}
+                </div>
+
+                <div className="fg">
+                  <label htmlFor="f-location">Country / time zone (optional)</label>
+                  <input
+                    type="text" id="f-location" name="location" className="fc"
+                    placeholder="e.g. London, UK or US Pacific time" autoComplete="country-name" maxLength={100}
+                    value={form.location} onChange={handleChange}
+                    aria-invalid={Boolean(errors.location)} aria-describedby={errors.location ? 'f-location-error' : undefined}
+                  />
+                  {errors.location && <span className="field-error" id="f-location-error">{errors.location}</span>}
                 </div>
 
                 <details className="contact-extra">
@@ -294,7 +327,7 @@ export default function Contact({ headingLevel = 'h2' }) {
                 {errors.form && <p className="field-error" role="alert">{errors.form}</p>}
 
                 <button type="submit" className="fsub" disabled={submitting}>
-                  {submitting ? 'Submitting…' : 'Send enquiry'}
+                  {submitting ? 'Sending…' : 'Send my brief'}
                 </button>
                 <p className="contact-privacy-note">
                   Your details are used only to respond to this enquiry. If direct email is unavailable, your entered details stay on this page while you use the email or WhatsApp fallback.

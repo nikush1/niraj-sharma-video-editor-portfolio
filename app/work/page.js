@@ -3,6 +3,7 @@ import { SEO_PAGES, buildMetadata, pageSchema } from '@/lib/seo';
 import ClientEffects from '@/components/ClientEffects';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Contact from '@/components/Contact';
 import Projects from '@/components/Projects';
 import Thumbnails from '@/components/Thumbnails';
 
@@ -18,6 +19,7 @@ export default function WorkPage() {
       <main id="main-content">
         <Projects headingLevel="h1" />
         <Thumbnails />
+        <Contact />
       </main>
       <Footer />
     </>

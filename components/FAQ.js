@@ -1,8 +1,10 @@
 'use client';
+import Icon from './Icon';
 import { useEffect, useRef, useState } from 'react';
 import { FAQS } from '@/lib/data';
 
-export default function FAQ() {
+export default function FAQ({ limit } = {}) {
+  const items = limit ? FAQS.slice(0, limit) : FAQS;
   const [openIdx, setOpenIdx] = useState(null);
   const [heights, setHeights] = useState({});
   const contentRefs = useRef([]);
@@ -39,7 +41,7 @@ export default function FAQ() {
         </div>
 
         <div className="faq-wrap" role="list">
-          {FAQS.map((f, i) => {
+          {items.map((f, i) => {
             const uid = `faq-ans-${i}`;
             const isOpen = openIdx === i;
             return (
@@ -57,7 +59,7 @@ export default function FAQ() {
                 >
                   {f.q}
                   <div className="fq-icon" aria-hidden="true">
-                    <i className="fas fa-plus" />
+                    <Icon name="plus" />
                   </div>
                 </button>
                 <div

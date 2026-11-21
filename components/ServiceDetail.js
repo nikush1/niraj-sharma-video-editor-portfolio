@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { PROJ } from '@/lib/data';
+import { PROJ, projectPath, projectPoster } from '@/lib/data';
 
 export default function ServiceDetail({ service }) {
   const examples = service.exampleProjectIds
@@ -46,23 +46,21 @@ export default function ServiceDetail({ service }) {
           <h2 id="service-examples-title">Related portfolio examples</h2>
           <div className="service-example-grid">
             {examples.map(project => (
-              <a
+              <Link
                 className="service-example"
                 key={project.y}
-                href={`https://www.youtube.com/watch?v=${project.y}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={projectPath(project)}
               >
                 <Image
-                  src={`/images/work-${project.y}.jpg`}
+                  src={projectPoster(project)}
                   alt=""
                   width={480}
                   height={360}
                   sizes="(max-width: 700px) 90vw, 30vw"
                 />
                 <span>{project.t}</span>
-                <span className="service-example-cta">Watch on YouTube ↗</span>
-              </a>
+                <span className="service-example-cta">View project →</span>
+              </Link>
             ))}
           </div>
         </section>

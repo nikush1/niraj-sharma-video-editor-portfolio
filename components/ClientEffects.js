@@ -1,4 +1,5 @@
 'use client';
+import Icon from './Icon';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -43,11 +44,11 @@ export default function ClientEffects() {
         entrance?.revert();
         entrance = gsap.timeline()
           .fromTo('.hero-headline-line > span', { yPercent: 110, rotate: 4 }, {
-            yPercent: 0, rotate: 0, duration: 1.1, stagger: .12, ease: 'power4.out',
+            yPercent: 0, rotate: 0, duration: .7, stagger: .08, ease: 'power4.out',
           })
           .fromTo('.hero-center p,.hero-main-actions', { opacity: 0, y: 20 }, {
-            opacity: 1, y: 0, duration: .6, stagger: .1, ease: 'power3.out',
-          }, .45);
+            opacity: 1, y: 0, duration: .5, stagger: .08, ease: 'power3.out',
+          }, .3);
       });
       if (document.querySelector('.playground-hero')) {
         enter();
@@ -285,7 +286,7 @@ export default function ClientEffects() {
       <a className="whatsapp-float" href="https://wa.me/919693574910?text=Hi%20Niraj%2C%20I%20want%20to%20discuss%20video%20editing" target="_blank" rel="noopener noreferrer" aria-label="Chat with Niraj on WhatsApp" title="Chat with Niraj on WhatsApp">
         <WhatsAppIcon />
       </a>
-      <button id="btt" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })}><i className="fas fa-chevron-up" aria-hidden="true" /></button>
+      <button id="btt" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })}><Icon name="chevron-up" /></button>
     </>}
   </>;
 }

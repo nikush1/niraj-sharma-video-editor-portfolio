@@ -1,8 +1,10 @@
 import './globals.css';
 import './creative.css';
+import './conversion.css';
 import localFont from 'next/font/local';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import StructuredData from '@/components/StructuredData';
+import ConversionTracking from '@/components/ConversionTracking';
 import { SITE_URL, SEO_PAGES, buildMetadata, siteSchema } from '@/lib/seo';
 
 const outfit = localFont({ src: './fonts/outfit-latin.woff2', variable: '--font-outfit', display: 'swap', weight: '100 900' });
@@ -59,6 +61,7 @@ export default function RootLayout({ children }) {
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         {children}
+        <ConversionTracking />
       </body>
 
       {/* Google Analytics */}

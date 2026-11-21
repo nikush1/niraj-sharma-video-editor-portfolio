@@ -1,4 +1,5 @@
 'use client';
+import Icon from './Icon';
 import { useState } from 'react';
 import Image from 'next/image';
 import { BRANDS } from '@/lib/brands';
@@ -25,7 +26,7 @@ export default function Brands() {
             aria-label={paused ? 'Resume logo animation' : 'Pause logo animation'}
             onClick={() => setPaused(value => !value)}
           >
-            <i className={paused ? 'fas fa-play' : 'fas fa-pause'} aria-hidden="true" />
+            <Icon name={paused ? 'play' : 'pause'} />
             <span>{paused ? 'Resume' : 'Pause'}</span>
           </button>
         </div>

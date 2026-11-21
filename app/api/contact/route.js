@@ -1,3 +1,5 @@
+import { clientKey, isRateLimited } from '../../../lib/rateLimit.js';
+
 const CONTACT_EMAIL = 'nirajsharma.work@gmail.com';
 const ENQUIRY_TYPES = new Set(['Project', 'Monthly retainer', 'Remote role']);
 const MAX_BODY_BYTES = 12_000;
@@ -15,6 +17,7 @@ function validateSubmission(body) {
   const message = value('message');
   const budget = value('budget');
   const website = value('website');
+  const location = value('location');
   const volume = value('volume');
   const deadline = value('deadline');
 
@@ -29,6 +32,7 @@ function validateSubmission(body) {
   if (!ENQUIRY_TYPES.has(enquiryType)) fields.enquiryType = 'Choose an enquiry type.';
   if (!message || message.length > 2000) fields.message = 'Add a project description (up to 2,000 characters).';
   if (budget.length > 100) fields.budget = 'Keep the budget under 100 characters.';
+  if (location.length > 100 || /[\r\n]/.test(location)) fields.location = 'Keep the location under 100 characters.';
   if (volume.length > 100) fields.volume = 'Keep the video volume under 100 characters.';
   if (deadline.length > 100) fields.deadline = 'Keep the timing details under 100 characters.';
   if (website) {
@@ -44,7 +48,7 @@ function validateSubmission(body) {
   if (Object.keys(fields).length) return { fields };
 
   return {
-    data: { name, email, enquiryType, message, budget, website, volume, deadline },
+    data: { name, email, enquiryType, message, budget, website, location, volume, deadline },
   };
 }
 
@@ -79,6 +83,9 @@ export async function POST(request) {
   if (requestOrigin && requestOrigin !== new URL(request.url).origin) {
     return Response.json({ error: 'cross_origin_request' }, { status: 403 });
   }
+  if (isRateLimited(clientKey(request))) {
+    return Response.json({ error: 'rate_limited' }, { status: 429, headers: { 'Retry-After': '600' } });
+  }
   const { body: rawBody, tooLarge } = await readBoundedBody(request);
   if (tooLarge) {
     return Response.json({ error: 'request_too_large' }, { status: 413 });
@@ -111,6 +118,7 @@ export async function POST(request) {
     `Email: ${data.email}`,
     `Enquiry type: ${data.enquiryType}`,
     data.budget && `Budget: ${data.budget}`,
+    data.location && `Country / time zone: ${data.location}`,
     data.website && `Company website: ${data.website}`,
     data.volume && `Video volume: ${data.volume}`,
     data.deadline && `Deadline / timing: ${data.deadline}`,
