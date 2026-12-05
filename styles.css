@@ -672,7 +672,7 @@ html[data-theme="dark"] .case-kicker,html[data-theme="dark"] .case-h{color:var(-
   .tape-stub{width:auto;margin:0 12px 12px;flex-direction:row;justify-content:flex-start}
   .qr{width:92px}
   .tape-window{display:none}
-  .lightbox{grid-template-columns:1fr;align-content:start;overflow:auto;padding-top:64px}
+  .lightbox{grid-template-columns:1fr;align-content:start;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-top:64px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   .lb-stage{height:auto}.lb-stage iframe.tall{height:62vh}
   .case-grid{grid-template-columns:1fr}.case-cols{grid-template-columns:1fr}
   .case-right{position:relative;top:auto}

@@ -41,7 +41,7 @@ else if((h.indexOf('drive.google.com')>-1||h.indexOf('resume.pdf')>-1))gtag('eve
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Kalam:wght@700&family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body class="is-loading">
 <button class="theme-switch" type="button" data-cursor="link" aria-label="Switch to dark mode" aria-pressed="false">
@@ -300,7 +300,7 @@ else if((h.indexOf('drive.google.com')>-1||h.indexOf('resume.pdf')>-1))gtag('eve
 
 
 <!-- lightbox + case sheet -->
-<div class="lightbox" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+<div class="lightbox" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Video player" hidden>
   <button class="lb-close mono" aria-label="Close">CLOSE ✕</button>
   <div class="lb-stage"></div>
   <div class="lb-meta">
@@ -312,7 +312,7 @@ else if((h.indexOf('drive.google.com')>-1||h.indexOf('resume.pdf')>-1))gtag('eve
     <a class="lb-full mono" href="/work/" data-cursor="link">Open the full case study ↗</a>
   </div>
 </div>
-<div class="case paper" role="dialog" aria-modal="true" aria-label="Case study" hidden>
+<div class="case paper" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Case study" hidden>
   <div class="case-bar mono"><span>NS.</span><button class="case-back">← BACK TO WORK</button><span class="case-n"></span></div>
   <div class="case-grid">
     <div class="case-left">
