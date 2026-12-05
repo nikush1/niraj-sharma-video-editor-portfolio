@@ -19,22 +19,22 @@
       "permanent": true
     },
     {
-      "source": "/about",
+      "source": "/about/",
       "destination": "/#hello",
       "permanent": true
     },
     {
-      "source": "/process",
+      "source": "/process/",
       "destination": "/#process",
       "permanent": true
     },
     {
-      "source": "/reviews",
+      "source": "/reviews/",
       "destination": "/#words",
       "permanent": true
     },
     {
-      "source": "/resume",
+      "source": "/resume/",
       "destination": "/assets/niraj-kumar-sharma-resume.pdf",
       "permanent": false
     }
