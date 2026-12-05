@@ -156,6 +156,10 @@
   if (deck) {
     // a preview loop plays only while its tile is on screen, like a muted autoplay feed
     const loopIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !reduced) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.25 }) : null;
+    // cover frames are light WebP copies, set only when a tile comes near the screen
+    const setPoster = v => { const src = v.getAttribute('data-poster'); if (src) { v.poster = src; v.removeAttribute('data-poster'); } };
+    const posterIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('video', e.target).forEach(setPoster); posterIO.unobserve(e.target); } }), { rootMargin: '700px 0px' }) : null;
+    $$('.wcard', deck).forEach(c => { if (posterIO) posterIO.observe(c); else $$('video', c).forEach(setPoster); });
     $$('.slide video', deck).forEach(v => { if (loopIO) loopIO.observe(v); });
     $$('.slide[data-y]', deck).forEach(el => el.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
@@ -363,21 +367,23 @@
       if (full !== cover.classList.contains('intro-full')) { if (full) letters.forEach((t, i) => { t.style.animationDelay = (i * 0.06) + 's'; }); cover.classList.toggle('intro-full', full); }
     };
     const measure = () => {
+      const cta = $('.cover-cta'); if (cta) cta.style.display = 'none';   // keep the measured layout identical to the intro layout
       cover.classList.remove('intro');
       const c = cover.getBoundingClientRect(), s = fo.getBoundingClientRect();
       cover.classList.add('intro');
+      if (cta) cta.style.display = '';
       if (!s.height || !c.width) return;
       const phone = innerWidth <= 900, vw = c.width, vh = Math.min(c.height, innerHeight);
-      const H = phone ? Math.min(vh * 0.3, vw * 0.5) : Math.min(vh * 0.44, vw * 0.6), tcx = vw / 2, tcy = vh * (phone ? 0.4 : 0.42);
+      const H = phone ? Math.min(vh * 0.27, vw * 0.48) : Math.min(vh * 0.36, vw * 0.5), tcx = vw / 2, tcy = vh * (phone ? 0.34 : 0.35);
       G = { dx: tcx - (s.left + s.width / 2 - c.left), dy: tcy - (s.top + s.height / 2 - c.top), fs: H / s.height };
-      set('--say-y', (tcy + H / 2 + vh * 0.05).toFixed(1) + 'px'); apply();
+      set('--say-y', (tcy + H / 2 + H * 0.14 + vh * 0.03).toFixed(1) + 'px'); apply();
     };
-    const dist = () => Math.round(innerHeight * (innerWidth <= 900 ? 1.0 : 0.85));
+    const dist = () => Math.round(innerHeight * (innerWidth <= 900 ? 0.6 : 0.5));
     window.__introPin = dist(); measure();
     gsap.to(introState, { p: 1, ease: 'none', onUpdate: apply,
       scrollTrigger: { trigger: cover, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: innerWidth <= 900 ? 0.9 : 0.55, refreshPriority: 50, invalidateOnRefresh: true, onRefresh: () => { window.__introPin = dist(); measure(); } } });
     document.fonts && document.fonts.ready.then(() => setTimeout(measure, 60)); setTimeout(measure, 1600);
-    const lines = ['Hey!', 'Got footage?', "I'm Niraj.", 'Scroll down. Let me show you.'];
+    const lines = ["Hey, I'm Niraj.", 'Got footage?', 'I cut ads that sell.', 'Scroll. See the work.'];
     let li = 0, ci = 0, dir = 1;
     const type = () => {
       if (introState.p > 0.14 || document.hidden) { setTimeout(type, 400); return; }
@@ -451,7 +457,7 @@
     const show = v => { b.innerHTML = pre + v.toFixed(dec) + (suf ? `<small>${suf}</small>` : ''); };
     ScrollTrigger.create({ trigger: b, start: 'top 90%', once: true, onEnter: () => {
       if (reduced) { show(end); return; }
-      const o = { v: 0 }; gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', onUpdate: () => show(o.v) });
+      const o = { v: +(b.dataset.from || 0) }; gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', onUpdate: () => show(o.v) });
     } });
   });
 

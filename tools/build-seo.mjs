@@ -15,7 +15,7 @@ import { MARKETS, HOME_CITY, overlapRows } from './data/markets.mjs';
 const SITE = 'https://nirajvisuals.in';           // change if the domain changes
 const GA_ID = 'G-PBWNPH0W3T';                     // Google Analytics id from the old site ('' turns analytics off)
 const HERO_ID = '_-4noehZq8I';                    // must match main.js
-const V = '25';                                    // keep equal to the styles.css?v= number in index.html
+const V = '27';                                    // keep equal to the styles.css?v= number in index.html
 const PHONE = '919693574910';
 const WA = `https://wa.me/${PHONE}?text=` + encodeURIComponent('Hi Niraj, I want to discuss video editing');
 const MAIL = 'nirajsharma.work@gmail.com';
@@ -80,7 +80,7 @@ const DECK = [
 { const placed = DECK.flatMap(x => x[3]), miss = PROJ.filter(p => !placed.includes(p.y)); if (miss.length) throw new Error('not in the home deck: ' + miss.map(p => p.y).join(', ')); }
 const byY = id => PROJ.find(p => p.y === id);
 const short_t = t => t.split(/:\s/)[0];
-const tile = p => `<a class="slide" href="${url(p)}" data-y="${esc(p.y)}" data-cursor="play" aria-label="Play ${esc(p.t)}"><video muted loop playsinline preload="none" src="media/${esc(p.y)}-loop.mp4" poster="${esc(poster(p))}" aria-hidden="true"></video><figcaption><b>${esc(short_t(p.t))}</b><span>${esc(p.tags[0] || '')} · ${esc(p.d)}</span><i>WATCH ▶</i></figcaption></a>`;
+const tile = p => `<a class="slide" href="${url(p)}" data-y="${esc(p.y)}" data-cursor="play" aria-label="Play ${esc(p.t)}"><video muted loop playsinline preload="none" src="media/${esc(p.y)}-loop.mp4" data-poster="assets/images/sm/${esc(p.y)}.webp" aria-hidden="true"></video><figcaption><b>${esc(short_t(p.t))}</b><span>${esc(p.tags[0] || '')} · ${esc(p.d)}</span><i>WATCH ▶</i></figcaption></a>`;
 const deckHtml = DECK.map(([key, title, desc, ids], i) => `<article class="wcard ${key === 'long' ? 'wide' : 'tall'}" data-cat="${key}" style="--i:${i}"><header><span class="num">${pad(i + 1)}</span><div class="meta"><span class="cat mono">${ids.length} ${ids.length === 1 ? 'video' : 'videos'}</span><h3>${esc(title)}</h3><p>${esc(desc)}</p></div><div class="arrows"><button type="button" class="prev" aria-label="Previous ${esc(title)} video" disabled>←</button><button type="button" class="next" aria-label="Next ${esc(title)} video">→</button></div></header><div class="slider">${ids.map(id => tile(byY(id))).join('')}</div></article>`).join('');
 const filtersHtml = `<button type="button" class="on" data-f="all" aria-pressed="true">ALL</button>` + DECK.map(([key, title]) => `<button type="button" data-f="${key}" aria-pressed="false">${esc(title.toUpperCase())}</button>`).join('');
 let home = readFileSync(root + 'index.html', 'utf8');
