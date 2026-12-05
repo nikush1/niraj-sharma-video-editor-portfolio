@@ -1,0 +1,6 @@
+# Old site addresses that are now sections of the home page (Netlify)
+/about       /#hello      301
+/process     /#process    301
+/reviews     /#words      301
+/resume      /assets/niraj-kumar-sharma-resume.pdf   302
+/tools/*     /404.html    404

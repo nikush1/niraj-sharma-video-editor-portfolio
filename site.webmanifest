@@ -1,0 +1,10 @@
+{
+  "name": "Niraj Kumar Sharma — Video Editor",
+  "short_name": "Niraj Sharma",
+  "description": "Performance video editor for Meta ads, UGC and D2C brands.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F6F1E7",
+  "theme_color": "#24113B",
+  "icons": [{ "src": "/assets/icon.jpg", "sizes": "180x180", "type": "image/jpeg" }]
+}
