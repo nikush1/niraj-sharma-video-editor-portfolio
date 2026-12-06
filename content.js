@@ -1487,5 +1487,138 @@ window.PROJ = [
   "sec": 39,
   "slug": "beastlife-performance-protein-bali-black-friday",
   "local": true
+ },
+ {
+  "n": 34,
+  "t": "Empty Shelf, Again: Whiteline Bulk Cleaning Supplies Ad",
+  "y": "whiteline-stock",
+  "lf": false,
+  "cats": [
+   "d2c-meta",
+   "brand-stories"
+  ],
+  "client": "Whiteline, specialists in detergent chemistry",
+  "lang": "English",
+  "sum": "A 32-second brand ad for Whiteline’s bulk cleaning supplies: a presenter opens on an empty shelf (“POV: your shelf is empty… again”), shows the opposite problem of an overstocked store room, then explains smart purchasing, bulk options and factory-direct pricing over footage from Whiteline’s own production line.",
+  "purpose": "Show business buyers how bulk, factory-direct ordering keeps cleaning stock balanced",
+  "contrib": "Edit, POV hook chip, stock-level meter graphic, highlighted-word captions, factory-direct pricing tag, checklist card, Whiteline end card",
+  "tags": [
+   "Brand Ad",
+   "B2B",
+   "Cleaning Supplies"
+  ],
+  "story": {
+   "brief": "Make bulk purchasing feel like a smart business decision, not a sales pitch: name the stock problem first, then show the factory behind the price.",
+   "hook": "He gestures at a bare white shelf with “POV: your shelf is empty… again” on screen: every store manager has lived that moment.",
+   "script": [
+    "Problem 1: an empty shelf slows down your team",
+    "Problem 2: an overfilled store room ties up your budget",
+    "Question: how do you keep the balance right?",
+    "Answer: smart purchasing starts with your regular consumption",
+    "Offer: Whiteline’s bulk options and factory-direct pricing",
+    "Close: plan your stock, manage your spend, make your next order count"
+   ],
+   "edit": [
+    "A white “POV” chip with one highlighted word for the hook",
+    "A stock-level meter sliding to “overstocked” over the warehouse pallet shot",
+    "Production-line B-roll (filling, capping, taping boxes) to prove factory-direct",
+    "A navy “FACTORY-DIRECT PRICING” tag, a three-point checklist card and the Whiteline logo end card"
+   ],
+   "why": "Two relatable problems create the need, the factory footage earns trust, and the checklist leaves the viewer with the three takeaways."
+  },
+  "d": "0:32",
+  "year": "2026",
+  "up": "2026-12-06T16:00:00+05:30",
+  "sec": 32,
+  "slug": "whiteline-bulk-cleaning-supplies-ad",
+  "local": true
+ },
+ {
+  "n": 35,
+  "t": "I Never Leave Home Without This: KENCOS Hydrogen Inhaler UGC Ad",
+  "y": "kencos-pocket",
+  "lf": false,
+  "cats": [
+   "ugc",
+   "d2c-meta"
+  ],
+  "client": "KENCOS portable hydrogen inhaler",
+  "lang": "English",
+  "sum": "A 23-second UGC ad for KENCOS, a portable molecular hydrogen inhaler. A creator walks out with his bag, “I never leave home without this”, reveals the device, takes a breath from it and runs through what people use it for (energy, focus, calm, better sleep) before slipping it into his pocket.",
+  "purpose": "Introduce a new wellness gadget and make it feel like an everyday carry",
+  "contrib": "Edit, two-tier caption system with teal keywords, close-up product inserts, pocket ending, KENCOS logo end card",
+  "tags": [
+   "UGC Ad",
+   "Wellness",
+   "Product Launch"
+  ],
+  "story": {
+   "brief": "Most viewers have never seen a hydrogen inhaler. Lead with curiosity, show it in use, and end on how small it is.",
+   "hook": "“I never leave home without this” with WITHOUT THIS in big teal caps: an everyday-carry tease that makes you wait to see the object.",
+   "script": [
+    "Hook: I never leave home without this",
+    "Reveal: meet KENCOS, a portable hydrogen inhaler",
+    "What it is: molecular hydrogen, a natural antioxidant",
+    "Use: people use it for energy, focus, calm and better sleep",
+    "Close: rechargeable, and it fits in my pocket"
+   ],
+   "edit": [
+    "Two-tier captions: a small white lead-in line over one big keyword (HYDROGEN, ANTIOXIDANT, CALM, POCKET)",
+    "Teal keyword colour matched to the device",
+    "Tight inserts of the device in hand and in use between talking shots",
+    "A pocket close-up on the last line, then a clean KENCOS logo card"
+   ],
+   "why": "The everyday-carry hook creates curiosity, the keywords make an unfamiliar product easy to follow muted, and the pocket shot proves the portability claim."
+  },
+  "d": "0:23",
+  "year": "2026",
+  "up": "2026-12-06T16:00:00+05:30",
+  "sec": 23,
+  "slug": "kencos-hydrogen-inhaler-ugc-ad",
+  "local": true
+ },
+ {
+  "n": 36,
+  "t": "A Real Astronaut Called It Terrifying: Shroud Book Review Reel",
+  "y": "book-shroud",
+  "lf": false,
+  "cats": [
+   "creator"
+  ],
+  "client": "Book review creator",
+  "lang": "English",
+  "sum": "A 32-second book recommendation reel for Shroud by Adrian Tchaikovsky. The creator opens with a real astronaut calling the book terrifying but fascinating, then tells the plot: two women crash-land on a moon with no light, crushing gravity and no oxygen, while the radio screams that something down there is alive. It ends on “my favourite first contact book of all time”.",
+  "purpose": "Sell a sci-fi novel in 30 seconds by turning the plot into a mini thriller",
+  "contrib": "Edit, title box, word-by-word captions with yellow serif keywords, black-and-white cutaways, Humans/Aliens toggle widget, book reveal",
+  "tags": [
+   "Creator Reel",
+   "Books",
+   "Storytelling"
+  ],
+  "story": {
+   "brief": "Make viewers feel the book’s dread and wonder, in the creator’s own reel style, and land the title at the end.",
+   "hook": "A “Terrifying + Fascinating Book” title box, then a black-and-white astronaut with “A real astronaut” and the name Tim Peake: borrowed authority in the first two seconds.",
+   "script": [
+    "Hook: a real astronaut read this and called it terrifying but fascinating",
+    "Setup: two women crash-land on a moon with zero light",
+    "Stakes: punishing gravity, crushing pressure, no oxygen",
+    "Twist: the radio is screaming because something down there is alive",
+    "Idea: humans and aliens in the dark, each testing if the other is intelligent",
+    "Close: my favourite first contact book of all time"
+   ],
+   "edit": [
+    "A black title box above the head with a white line and a yellow serif-italic line",
+    "Small word-by-word captions with key words in yellow serif italic",
+    "Black frames and black-and-white deep-sea creatures for “no light” and “something alive”",
+    "An iOS-style Humans/Aliens “intelligent?” toggle and a final book-cover reveal"
+   ],
+   "why": "The astronaut quote earns attention, the dark cutaways make the setting felt, and the toggle turns the book’s big question into something you can see."
+  },
+  "d": "0:32",
+  "year": "2026",
+  "up": "2026-12-06T16:00:00+05:30",
+  "sec": 32,
+  "slug": "shroud-adrian-tchaikovsky-book-review-reel",
+  "local": true
  }
 ];

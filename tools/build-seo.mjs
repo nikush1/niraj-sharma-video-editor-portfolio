@@ -71,11 +71,11 @@ else if((h.indexOf('drive.google.com')>-1||h.indexOf('resume.pdf')>-1))gtag('eve
 const chips = a => a.map(c => `<span class="chip">${esc(c)}</span>`).join('');
 // the work deck on the home page: five categories, every project in exactly one
 const DECK = [
-  ['ads', 'D2C & Meta ads', 'Performance ads that turn a product claim into a reason to buy. My Meta ads average 1.8–2.2x ROAS.', ['bl-bali-protein', 'bl-clear-protein', 'bl-wellness-bogo', '_-4noehZq8I', 'hJQpDCiOeAE', '2dxQdMYQ0Xo', 'DwVaIbKH3oo', 'qv5gOU396iM']],
-  ['ugc', 'UGC ads', 'Creator footage cut into hook-first ads for Meta, Reels and Shorts.', ['PzYT1kpQOms', 'CqfDNE7-k-U', 'fSxG9_S59F0', 'FlMux8C-Rls', 'X6TkWMEiLxM']],
+  ['ads', 'D2C & Meta ads', 'Performance ads that turn a product claim into a reason to buy. My Meta ads average 1.8–2.2x ROAS.', ['bl-bali-protein', 'whiteline-stock', 'bl-clear-protein', 'bl-wellness-bogo', '_-4noehZq8I', 'hJQpDCiOeAE', '2dxQdMYQ0Xo', 'DwVaIbKH3oo', 'qv5gOU396iM']],
+  ['ugc', 'UGC ads', 'Creator footage cut into hook-first ads for Meta, Reels and Shorts.', ['kencos-pocket', 'PzYT1kpQOms', 'CqfDNE7-k-U', 'fSxG9_S59F0', 'FlMux8C-Rls', 'X6TkWMEiLxM']],
   ['ai', 'AI influencer ads', 'AI creators and cinematic AI skits I generated and edited: no shoot, just ads that feel native to the feed.', ['ai-01', 'ai-02', 'ai-03', 'ai-04', 'ai-07', 'ai-05', 'ai-06']],
   ['brand', 'Brand films & collabs', 'Tours, promos and creator collabs that sell a place or a feeling.', ['xGTHW280XRo', 'CeClU1i5ToI', '3CpnoEG3v5w']],
-  ['creator', 'Creator reels', 'Explainers, finance, education and lifestyle reels built for saves and follows.', ['6DgyP7P9r6Y', 'oRjEKVOdTRk', '1C8wSecJ2Gg', 'or90OeGLYc0', '8S-O_Ef4JsM', 'QmaPm88kB6I']],
+  ['creator', 'Creator reels', 'Explainers, finance, education and lifestyle reels built for saves and follows.', ['book-shroud', '6DgyP7P9r6Y', 'oRjEKVOdTRk', '1C8wSecJ2Gg', 'or90OeGLYc0', '8S-O_Ef4JsM', 'QmaPm88kB6I']],
   ['long', 'YouTube long-form', 'Podcasts, news discussions and vlogs. Each tile plays a highlight from the episode.', ['HTPKNvnLcF8', 'ZvZzvUsiP1o', 'mXu6Hybmy3U', 'qJqqkw1suTk']]
 ];
 { const placed = DECK.flatMap(x => x[3]), miss = PROJ.filter(p => !placed.includes(p.y)); if (miss.length) throw new Error('not in the home deck: ' + miss.map(p => p.y).join(', ')); }
