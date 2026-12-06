@@ -11,11 +11,12 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { SERVICE_PAGES } from './data/services.mjs';
 import { MARKETS, HOME_CITY, overlapRows } from './data/markets.mjs';
+import { ARTICLES, SVGS } from './data/articles.mjs';
 
 const SITE = 'https://nirajvisuals.in';           // change if the domain changes
 const GA_ID = 'G-PBWNPH0W3T';                     // Google Analytics id from the old site ('' turns analytics off)
 const HERO_ID = '_-4noehZq8I';                    // must match main.js
-const V = '28';                                    // keep equal to the styles.css?v= number in index.html
+const V = '29';                                    // keep equal to the styles.css?v= number in index.html
 const PHONE = '919693574910';
 const WA = `https://wa.me/${PHONE}?text=` + encodeURIComponent('Hi Niraj, I want to discuss video editing');
 const MAIL = 'nirajsharma.work@gmail.com';
@@ -131,7 +132,7 @@ ${GA}
 <body class="paper case-page">
 <header class="case-bar mono"><a class="case-home" href="/" aria-label="Niraj Sharma — home">NS.</a><a class="case-back" href="${back[0]}">← ${esc(back[1])}</a><span class="case-n">${esc(right)}</span></header>
 ${body}
-<footer class="case-foot mono"><span>© 2026 NIRAJ KUMAR SHARMA</span><nav><a href="/">Home</a><a href="/work/">Case studies</a><a href="/services/">Services</a><a href="/remote-video-editor/">Hire remotely</a><a href="/resources/video-ad-editing-brief/">Briefing guide</a><a href="/contact/">Contact</a></nav></footer>
+<footer class="case-foot mono"><span>© 2026 NIRAJ KUMAR SHARMA</span><nav><a href="/">Home</a><a href="/work/">Case studies</a><a href="/services/">Services</a><a href="/remote-video-editor/">Hire remotely</a><a href="/resources/">Guides</a><a href="/contact/">Contact</a></nav></footer>
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('.play-disc');if(!b)return;var ph=b.closest('.phone'),id=ph.getAttribute('data-y');
 ph.querySelector('.phone-v').innerHTML='<video src="/media/'+id+'.mp4" controls autoplay playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>';ph.classList.add('is-playing');});
@@ -323,15 +324,59 @@ Feedback owner and review link:
 Anything that must not appear:`;
 const guideDesc = 'A practical video ad editing brief for D2C brands: audience, approved claims, footage, hooks, deliverables, deadlines and feedback. Includes a copyable template.';
 const gPath = '/resources/video-ad-editing-brief/';
-write(gPath, shell({ title: 'How to Brief a Video Ad Editor | D2C & UGC Checklist', desc: guideDesc, path: gPath, right: 'GUIDE',
-  body: `<main class="doc">${docHead({ trail: [['Home', '/'], ['Video ad editing brief', gPath]], eyebrow: 'A practical guide for brands and agencies', h1: 'How to brief a video editor for D2C and UGC ads', intro: 'A useful brief tells your editor what the viewer needs to understand, which assets are ready, and what you need delivered. Use this checklist before sending your next batch of footage.' })}
+write(gPath, shell({ title: 'How to Brief a Video Ad Editor | D2C & UGC Checklist', desc: guideDesc, path: gPath, back: ['/resources/', 'ALL GUIDES'], right: 'GUIDE',
+  body: `<main class="doc">${docHead({ trail: [['Home', '/'], ['Guides', '/resources/'], ['Video ad editing brief', gPath]], eyebrow: 'A practical guide for brands and agencies', h1: 'How to brief a video editor for D2C and UGC ads', intro: 'A useful brief tells your editor what the viewer needs to understand, which assets are ready, and what you need delivered. Use this checklist before sending your next batch of footage.' })}
   <div class="doc-prose">${GUIDE.map(([t, ps]) => `<section class="doc-sec"><h2>${esc(t)}</h2>${ps.map(x => `<p>${x}</p>`).join('')}</section>`).join('')}</div>
   <aside class="doc-callout"><h2>Example brief</h2><p>A fictional reusable-bottle brand needs one product-demo concept with three hook openings. Deliver three 20–30 second vertical videos, with captions. Use supplied creator footage, an approved leak-test clip and a “Shop the range” CTA. First cut: 3 PM IST on the agreed date; one consolidated revision round.</p></aside>
   <section class="doc-sec"><h2>Build your brief</h2><p>Use the template below as a starting point. If something is undecided, mark it “to discuss” instead of guessing.</p><div class="brief-box"><button class="btn btn-fill brief-copy" type="button">COPY THE TEMPLATE</button><pre class="mono" id="brief">${esc(TEMPLATE)}</pre></div></section>
   ${cta('Have footage ready?')}
   <script>document.querySelector('.brief-copy').addEventListener('click',function(){var b=this,t=document.getElementById('brief').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='COPIED ✔'},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('brief'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='SELECTED — PRESS COPY'});setTimeout(function(){b.textContent='COPY THE TEMPLATE'},2400)});</script>
 </main>`,
-  ld: graph({ '@type': 'Article', headline: 'How to brief a video editor for D2C and UGC ads', description: guideDesc, url: SITE + gPath, author: { '@id': SITE + '/#person' }, publisher: { '@id': SITE + '/#person' }, image: OG, dateModified: today }, person, crumbsLd([['Home', '/'], ['Video ad editing brief', gPath]])) }));
+  ld: graph({ '@type': 'Article', headline: 'How to brief a video editor for D2C and UGC ads', description: guideDesc, url: SITE + gPath, author: { '@id': SITE + '/#person' }, publisher: { '@id': SITE + '/#person' }, image: OG, dateModified: today }, person, crumbsLd([['Home', '/'], ['Guides', '/resources/'], ['Video ad editing brief', gPath]])) }));
+
+/* ---------- /resources/<article>/ and the /resources/ hub ---------- */
+const aPath = a => `/resources/${a.slug}/`;
+const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const phoneEmbed = (p, caption) => `<figure class="art-video"><div class="phone${p.lf ? ' wide' : ''}" data-y="${esc(p.y)}"><img src="${esc(posterAbs(p))}" alt="Frame from ${esc(p.t)}" width="480" height="360" loading="lazy"><div class="phone-v"></div><button class="play-disc" aria-label="Play ${esc(p.t)}">▶</button></div><figcaption>${esc(caption)}</figcaption></figure>`;
+const hookCard = ([id, type, why], n) => { const p = byY(id); if (!p) throw new Error('article hook: unknown project ' + id);
+  return `<li class="hook-card"><a href="${url(p)}"><img src="/assets/images/sm/${esc(p.y)}.webp" alt="First frame of ${esc(p.t)}" loading="lazy" width="180" height="320"></a><div><span class="mono hook-n">${pad(n)} · ${esc(type)}</span><blockquote>${esc((p.story && p.story.hook) || '')}</blockquote><p><b>Why it works:</b> ${esc(why)}</p><a class="mono hook-link" href="${url(p)}">${esc(p.client)} · ${esc(p.lang)} · ${esc(p.d)} — see how it was cut →</a></div></li>`; };
+let hookNo = 0;
+const block = (b) => { const [t, a, c, d] = b;
+  if (t === 'p') return `<p>${a}</p>`;
+  if (t === 'h3') return `<h3>${esc(a)}</h3>`;
+  if (t === 'ul' || t === 'ol') return `<${t} class="art-list">${a.map(x => `<li>${x}</li>`).join('')}</${t}>`;
+  if (t === 'table') return `<div class="art-table"><table>${d ? `<caption>${esc(d)}</caption>` : ''}<thead><tr>${a.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.map(r => `<tr>${r.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (t === 'callout') return `<aside class="doc-callout"><h2>${esc(a)}</h2><p>${c}</p></aside>`;
+  if (t === 'video') { const p = byY(a); if (!p) throw new Error('article video: unknown project ' + a); return phoneEmbed(p, c); }
+  if (t === 'hooks') return `<ol class="hook-list">${a.map(h => hookCard(h, ++hookNo)).join('')}</ol>`;
+  if (t === 'svg') return `<figure class="art-fig">${SVGS[a]}<figcaption>${esc(c)}</figcaption></figure>`;
+  throw new Error('unknown article block ' + t); };
+ARTICLES.forEach(a => {
+  hookNo = 0;
+  const path = aPath(a), img = byY(a.image), image = img ? SITE + posterAbs(img) : OG;
+  const others = [{ slug: 'video-ad-editing-brief', h1: 'How to brief a video editor for D2C and UGC ads', description: guideDesc }, ...ARTICLES.filter(x => x !== a)];
+  const toc = a.sections.map(([h], i) => `<li><a href="#s${i + 1}">${esc(h)}</a></li>`).join('');
+  write(path, shell({ title: a.title, desc: a.description, path, image, ogType: 'article', back: ['/resources/', 'ALL GUIDES'], right: 'GUIDE',
+    body: `<main class="doc art">${docHead({ trail: [['Home', '/'], ['Guides', '/resources/'], [a.h1, path]], eyebrow: a.eyebrow, h1: a.h1, intro: a.intro })}
+  <p class="mono art-by">By <a href="/">Niraj Kumar Sharma</a>, performance video editor · ${esc(fmtDate(a.published))}</p>
+  <nav class="art-toc" aria-label="On this page"><p class="mono">On this page</p><ol>${toc}</ol></nav>
+  <div class="doc-prose art-body">${a.sections.map(([h, blocks], i) => `<section class="doc-sec" id="s${i + 1}"><h2>${esc(h)}</h2>${blocks.map(block).join('')}</section>`).join('')}</div>
+  ${faqHtml(a.faqs)}
+  <section class="doc-sec"><h2>More guides</h2><div class="region-grid">${others.map(o => `<a class="region" href="/resources/${o.slug}/"><b>${esc(o.h1)}</b><span>${esc(clip(o.description, 120))}</span><span class="mono region-link">Read the guide →</span></a>`).join('')}</div></section>
+  ${cta('Have footage ready?')}
+</main>`,
+    ld: graph({ '@type': 'Article', '@id': SITE + path + '#article', headline: a.h1, description: a.description, url: SITE + path, image, datePublished: a.published, dateModified: a.modified || a.published, inLanguage: 'en', author: { '@id': SITE + '/#person' }, publisher: { '@id': SITE + '/#person' }, mainEntityOfPage: SITE + path },
+      person, faqLd(a.faqs), crumbsLd([['Home', '/'], ['Guides', '/resources/'], [a.h1, path]])) }));
+});
+const hubDesc2 = 'Free guides for brands hiring a video editor: UGC editor pricing, ad hook examples, Meta ad video specs and how to brief an editor for D2C and UGC ads.';
+const hubItems = [{ slug: 'video-ad-editing-brief', h1: 'How to brief a video editor for D2C and UGC ads', description: guideDesc }, ...ARTICLES];
+write('/resources/', shell({ title: 'Video Ad Editing Guides for Brands | Niraj Sharma', desc: hubDesc2, path: '/resources/', right: 'GUIDES',
+  body: `<main class="doc">${docHead({ trail: [['Home', '/'], ['Guides', '/resources/']], eyebrow: 'Free guides · for brands & agencies', h1: 'Guides for better video ads', intro: 'Practical answers to the questions brands ask before hiring an editor: what it costs, which hooks work, which specs Meta needs and how to brief the job.' })}
+  <div class="region-grid">${hubItems.map(o => `<a class="region" href="/resources/${o.slug}/"><b>${esc(o.h1)}</b><span>${esc(clip(o.description, 140))}</span><span class="mono region-link">Read the guide →</span></a>`).join('')}</div>
+  ${cta('Want this done for your brand?')}
+</main>`,
+  ld: graph({ '@type': 'CollectionPage', url: SITE + '/resources/', name: 'Video ad editing guides', description: hubDesc2, author: { '@id': SITE + '/#person' } }, person,
+    { '@type': 'ItemList', itemListElement: hubItems.map((o, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/resources/' + o.slug + '/', name: o.h1 })) }, crumbsLd([['Home', '/'], ['Guides', '/resources/']])) }));
 
 /* ---------- /contact/ ---------- */
 const cDesc = 'Contact Niraj Kumar Sharma about D2C ads, UGC editing, monthly retainers or remote roles. Share your scope, budget and timeline to start a conversation.';
@@ -401,6 +446,7 @@ ${SERVICE_PAGES.map(s => `- [${s.name}](${SITE}/services/${s.slug}/): ${s.descri
 - [Remote video editor, by region](${SITE}/remote-video-editor/)
 ${MARKETS.map(m => `  - [${m.country}](${SITE}${mPath(m)})`).join('\n')}
 - [How to brief a video ad editor](${SITE}${gPath})
+${ARTICLES.map(a => `- [${a.h1}](${SITE}${aPath(a)}): ${a.description}`).join('\n')}
 
 ## Case studies
 
