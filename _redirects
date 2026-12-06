@@ -2,5 +2,5 @@
 /about       /#hello      301
 /process     /#process    301
 /reviews     /#words      301
-/resume      /assets/niraj-kumar-sharma-resume.pdf   302
+/resume      /assets/niraj-kumar-sharma-resume.pdf?v=2   302
 /tools/*     /404.html    404
