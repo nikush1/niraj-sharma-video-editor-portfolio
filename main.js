@@ -94,9 +94,14 @@
     $('.lb-title').textContent = p.t; $('.lb-brief').textContent = p.sum || '';
     $('.lb-chips').innerHTML = chipsHTML(p.tags);
     $('.lb-full').href = `/work/${p.slug}/`;
+    $('.lb-wa').href = 'https://wa.me/919693574910?text=' + encodeURIComponent(`Hi Niraj, I watched your "${p.t.replace(/[.]$/, '')}" edit on your site and want something like it for my brand.`);
+    $('.lb-send').href = `/contact/?ref=${encodeURIComponent(p.slug)}`;
     lbCase.hidden = !p.story; lb.hidden = false; lenis?.stop(); $('.lb-close').focus();
   };
   const closeLightbox = () => { lb.hidden = true; lbStage.innerHTML = ''; if (cs.hidden) lenis?.start(); if (lbReturn && lbReturn.focus) lbReturn.focus({ preventScroll: true }); };
+  // which hire buttons people press, so enquiries can be traced to the button that started them
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || !window.gtag) return; const h = a.getAttribute('href');
+    if (h.startsWith('/contact/') || h === '#contact' || a.classList.contains('lb-wa') || a.classList.contains('fab')) gtag('event', 'hire_click', { video: a.closest('.lightbox') && lbItem ? lbItem.slug : undefined, where: a.closest('.lightbox') ? 'video_player' : a.closest('#contact') ? 'contact_section' : a.closest('#work') ? 'work' : a.closest('#cover') ? 'cover' : a.classList.contains('fab') ? 'floating_button' : 'other' }); });
   window.__openProject = (id) => { const pr = byId(id); if (pr) openLightbox(pr); };
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) window.__openProject(b.dataset.open); });
   $('.lb-close').addEventListener('click', closeLightbox);

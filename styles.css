@@ -1203,3 +1203,19 @@ html[data-theme="dark"] .art-toc,html[data-theme="dark"] .art-table table,html[d
 .doc-sec .hook-card a.hook-link:hover{color:var(--coral);opacity:1}
 .doc-sec .hook-card a:has(img){border:0}
 @media (max-width:600px){.hook-card{grid-template-columns:78px 1fr;gap:12px;padding:12px}.hook-card img{width:78px}}
+
+/* hire prompt under the video player */
+.lb-hire{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(246,241,231,.14)}
+.lb-hire p{flex:1 0 100%;margin:0;font-size:clamp(22px,2vw,28px);line-height:1;color:var(--mint)}
+.lb-hire .btn{cursor:pointer}
+.lb-hire .btn-outline{color:var(--cream);border-color:rgba(246,241,231,.6);--fill:var(--cream)}.lb-hire .btn-outline:hover{color:#15121A}
+.deck-foot{display:flex;flex-wrap:wrap;gap:12px 28px}
+.deck-hire{color:var(--mint)}
+/* contact page */
+.brief-proof{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.brief-proof li{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:7px 12px}
+.brief-form .opt{opacity:.6;text-transform:none;letter-spacing:0}
+.brief-sent{grid-column:1/-1;border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--mint);color:#15121A;font-size:15px;line-height:1.5}
+.brief-sent[hidden]{display:none}
+.brief-sent p{margin:0 0 10px}
+.brief-sent .form-btns .btn{min-height:40px}
