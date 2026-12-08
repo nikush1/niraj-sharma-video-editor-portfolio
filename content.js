@@ -1620,5 +1620,98 @@ window.PROJ = [
   "sec": 32,
   "slug": "shroud-adrian-tchaikovsky-book-review-reel",
   "local": true
+ },
+ {
+  "n": 37,
+  "t": "Summoning the Protein: BeastLife Diwali Comedy Spoof (Sound Design)",
+  "y": "bl-spoof-protein-summon",
+  "lf": true,
+  "cats": [
+   "brand-stories",
+   "d2c-meta"
+  ],
+  "client": "BeastLife Performance Protein (festive brand film)",
+  "lang": "Hindi",
+  "sum": "A 1:46 Hindi comedy spoof for BeastLife’s festive campaign. Three elderly friends search the whole house for something sweet (“Mila kya?”), then try one last trick: a ritual over a glowing bowl. Purple smoke, flickering lights, and a horned demon king appears, until the grandson asks why the Halloween costume still hasn’t been returned. He hands everyone a BeastLife shaker in their favourite flavour, and it ends on “Jab protein ho itna tasty, control karna is not so easy.” I did the full sound design: SFX, background music, dialogue enhancement and the final mix.",
+  "purpose": "Make a protein ad feel like a festive family comedy, with the sound selling every joke and scare",
+  "contrib": "Sound design: SFX, background music, dialogue enhancement and cleanup, final mix and loudness",
+  "tags": [
+   "Sound Design",
+   "Brand Spoof",
+   "Comedy"
+  ],
+  "story": {
+   "brief": "A long-form spoof only works if the audience believes the genre for a moment. The sound had to swing from sitcom to horror to festive reveal, and keep every Hindi line clear.",
+   "hook": "Three uncles on a sofa, one on the phone: “Mila kya? Nahi mila.” A mystery-style music bed turns a simple search into a heist from the first second.",
+   "script": [
+    "Hook: “Mila kya?” Nobody has found it",
+    "Search: they hunt every corner of the house",
+    "Plan: there is one place it can still be found",
+    "Ritual: chanting over a glowing bowl, smoke fills the room",
+    "Reveal: a horned demon king appears",
+    "Twist: the grandson asks why the Halloween costume hasn’t been returned",
+    "Product: BeastLife shakers in their favourite flavour",
+    "Close: “Jab protein ho itna tasty, control karna is not so easy”"
+   ],
+   "edit": [
+    "Playful mystery music under the house search, cut to the actors’ timing",
+    "A building ritual soundscape: low drones, chanting swells, wind and magic shimmers as the smoke rises",
+    "A big hit and rumble for the demon king’s entrance, then the music cuts dead for the costume joke",
+    "Festive music and pour, gulp and shaker sounds for the product moment, with dialogue cleaned and levelled throughout (final mix about −15 LUFS)"
+   ],
+   "why": "The comedy lands because the sound plays the horror straight: the bigger the build, the funnier the costume reveal, and the festive cue makes the product feel like the celebration."
+  },
+  "d": "1:46",
+  "year": "2026",
+  "up": "2026-12-08T12:00:00+05:30",
+  "sec": 106,
+  "slug": "beastlife-diwali-comedy-spoof-sound-design",
+  "local": true
+ },
+ {
+  "n": 38,
+  "t": "The Ghost in the Parking Lot: BeastLife Festive Sale Horror Spoof (Sound Design)",
+  "y": "bl-spoof-festive-horror",
+  "lf": true,
+  "cats": [
+   "brand-stories",
+   "d2c-meta"
+  ],
+  "client": "BeastLife Biggest Festive Sale (brand film)",
+  "lang": "Hindi",
+  "sum": "A 1:17 horror-film spoof for BeastLife’s Biggest Festive Sale. A woman leaves the office late, the lift won’t come, and she takes the empty stairwell while something follows her. She runs through the basement parking into her car, sees a glowing BeastLife shaker in the back seat, and turns to find a grinning ghost. The scream cuts straight into the sale card: up to 35% off and a chance to win an iPhone. Almost wordless, so the sound tells the story. I did the full sound design: SFX, background music, enhancement and the final mix.",
+  "purpose": "Turn a sale announcement into a horror short people watch to the end",
+  "contrib": "Sound design: horror score and ambience, SFX, scare stingers, enhancement, final mix and loudness",
+  "tags": [
+   "Sound Design",
+   "Brand Spoof",
+   "Horror"
+  ],
+  "story": {
+   "brief": "There is almost no dialogue, so sound has to carry the fear, the pacing and the punchline, and then flip to festive energy for the offer.",
+   "hook": "A dark corridor and a lift that won’t arrive: low drones and an empty-building hum make the first seconds feel like a real horror film, not an ad.",
+   "script": [
+    "Hook: late night, alone at the lift",
+    "Tension: she takes the empty stairwell",
+    "Chase: footsteps behind her, she starts to run",
+    "Escape: basement parking, into the car, doors locked",
+    "Reveal: a glowing BeastLife shaker in the back seat",
+    "Scare: a grinning ghost behind her, she screams",
+    "Sale: Biggest Festive Sale, up to 35% off, chance to win an iPhone"
+   ],
+   "edit": [
+    "Room tone and low drones that grow as the building empties out",
+    "Echoing footsteps, breaths and rails in the stairwell to sell the chase",
+    "Silence before the reveal, then a hard stinger and scream for the jump scare",
+    "A switch from horror to bright festive music on the sale card, with the whole mix levelled (about −14 LUFS)"
+   ],
+   "why": "Horror runs on sound: the tension keeps people watching a sale ad for over a minute, and the jump-scare-to-festive switch makes the offer the punchline."
+  },
+  "d": "1:17",
+  "year": "2026",
+  "up": "2026-12-08T12:00:00+05:30",
+  "sec": 77,
+  "slug": "beastlife-festive-sale-horror-spoof-sound-design",
+  "local": true
  }
 ];
