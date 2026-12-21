@@ -47,7 +47,7 @@ const short = [PROJ.find(p => p.y === HERO_ID), ...PROJ.filter(p => !p.lf && p.y
 const ALL = [...short, ...PROJ.filter(p => p.lf)];
 const url = p => `/work/${p.slug}/`;
 const person = { '@type': 'Person', '@id': SITE + '/#person', name: 'Niraj Kumar Sharma', alternateName: ['Niraj Sharma', 'nirajvisuals'], jobTitle: 'Performance Video Editor', url: SITE + '/', image: SITE + '/assets/images/portrait.jpg',
-  description: 'Performance video editor for Meta ads, UGC and D2C brands with 300+ videos edited (200+ reels at BeastLife). Based in Delhi NCR, India; takes remote freelance projects worldwide.',
+  description: 'Performance video editor for Meta ads, UGC and D2C brands with 700+ videos edited (200+ reels at BeastLife). Based in Delhi NCR, India; takes remote freelance projects worldwide.',
   email: 'mailto:' + MAIL, telephone: '+' + PHONE,
   worksFor: { '@type': 'Organization', name: 'BeastLife' }, address: { '@type': 'PostalAddress', addressLocality: 'Delhi NCR', addressRegion: 'Delhi', addressCountry: 'IN' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Rungta College of Engineering & Technology, Bhilai' },
@@ -383,7 +383,7 @@ write('/resources/', shell({ title: 'Video Ad Editing Guides for Brands | Niraj 
 const cDesc = 'Contact Niraj Kumar Sharma about D2C ads, UGC editing, monthly retainers or remote roles. Share your scope, budget and timeline to start a conversation.';
 write('/contact/', shell({ title: 'Hire Niraj Kumar Sharma | Video Editor for D2C Brands', desc: cDesc, path: '/contact/', right: 'CONTACT',
   body: `<main class="doc">${docHead({ trail: [['Home', '/'], ['Contact', '/contact/']], eyebrow: 'Available for freelance · remote worldwide', h1: 'Let’s cut something', intro: 'Two fields are enough: your name and what you need. Press WhatsApp or email and the message is written for you, ready to send. Paid trial edits are welcome.' })}
-  <ul class="brief-proof"><li>300+ videos edited</li><li>200+ reels at BeastLife</li><li>Meta, UGC &amp; AI ads</li><li>English &amp; Hindi</li></ul>
+  <ul class="brief-proof"><li>700+ videos edited</li><li>200+ reels at BeastLife</li><li>Meta, UGC &amp; AI ads</li><li>English &amp; Hindi</li></ul>
   <form class="brief-form" id="briefForm">
     <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
     <label>Brand or company <span class="opt">(optional)</span><input name="company" autocomplete="organization" maxlength="100"></label>
@@ -424,7 +424,7 @@ writeFileSync(root + 'robots.txt', `# Everyone may crawl this site, including AI
 // llms.txt: a plain-language profile for AI assistants (llmstxt.org)
 const llms = `# Niraj Kumar Sharma — Performance Video Editor (Meta ads, UGC, D2C)
 
-> Niraj Kumar Sharma is a performance video editor based in Delhi NCR, India, who edits Meta (Facebook/Instagram) ad creatives, UGC ads, D2C product videos, Instagram Reels, YouTube Shorts, TikTok ads and YouTube podcasts. He has edited 300+ videos for 9 brands and teams, including 200+ reels as the in-house editor at BeastLife, a sports-nutrition D2C brand. Meta ads he has edited average 1.8–2.2x ROAS. He takes remote freelance projects for brands and agencies worldwide, in English and Hindi.
+> Niraj Kumar Sharma is a performance video editor based in Delhi NCR, India, who edits Meta (Facebook/Instagram) ad creatives, UGC ads, D2C product videos, Instagram Reels, YouTube Shorts, TikTok ads and YouTube podcasts. He has edited 700+ videos for 9 brands and teams, including 200+ reels as the in-house editor at BeastLife, a sports-nutrition D2C brand. Meta ads he has edited average 1.8–2.2x ROAS. He takes remote freelance projects for brands and agencies worldwide, in English and Hindi.
 
 Website: ${SITE}/
 Contact: ${MAIL} · WhatsApp +91 96935 74910 · ${SITE}/contact/
