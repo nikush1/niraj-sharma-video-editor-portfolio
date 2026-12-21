@@ -782,6 +782,18 @@
       }), {threshold: [0, 0.2, 0.55]}).observe(fig);
     }
   });
+  // the browser allows sound after the visitor's first click/tap/key anywhere: switch it on by itself
+  const unlock = () => {
+    ['pointerdown', 'touchend', 'keydown'].forEach(t => removeEventListener(t, unlock, true));
+    figs.forEach(fig => {
+      const v = fig.querySelector('video');
+      if (!v) return;
+      const r = fig.getBoundingClientRect(), visible = r.bottom > 0 && r.top < innerHeight;
+      if (v.muted) { v.muted = false; if (v.paused && visible) v.play().catch(() => {}); }
+      else if (v.paused && visible && !v.ended) v.play().catch(() => {});
+    });
+  };
+  ['pointerdown', 'touchend', 'keydown'].forEach(t => addEventListener(t, unlock, true));
   document.querySelectorAll('[data-story-jump]').forEach(a => a.addEventListener('click', e => {
     const fig = document.querySelector(a.getAttribute('href'));
     if (!fig) return;
