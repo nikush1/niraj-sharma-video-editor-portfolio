@@ -754,14 +754,19 @@
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
 
-/* story video: overlay play button, sound on */
+/* story videos (showreel + how I cut): overlay play button, sound on */
 (() => {
-  const fig = document.getElementById('story'), v = document.getElementById('srVideo'), b = document.getElementById('srPlay');
-  if (!fig || !v || !b) return;
-  b.addEventListener('click', () => { v.muted = false; v.play().catch(() => {}); });
-  v.addEventListener('play', () => { fig.classList.add('playing'); v.controls = true; });
-  v.addEventListener('ended', () => { fig.classList.remove('playing'); v.controls = false; v.load(); });
+  const figs = [...document.querySelectorAll('figure.story-reel')];
+  figs.forEach(fig => {
+    const v = fig.querySelector('video'), b = fig.querySelector('.sr-play');
+    if (!v || !b) return;
+    b.addEventListener('click', () => { figs.forEach(o => { const ov = o.querySelector('video'); if (ov && ov !== v) ov.pause(); }); v.muted = false; v.play().catch(() => {}); });
+    v.addEventListener('play', () => { fig.classList.add('playing'); v.controls = true; });
+    v.addEventListener('ended', () => { fig.classList.remove('playing'); v.controls = false; v.load(); });
+  });
   document.querySelectorAll('[data-story-jump]').forEach(a => a.addEventListener('click', e => {
+    const fig = document.querySelector(a.getAttribute('href')) || document.getElementById('story');
+    if (!fig) return;
     e.preventDefault();
     if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(fig, { offset: -Math.max(80, (innerHeight - fig.offsetHeight) / 2) }); else fig.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
