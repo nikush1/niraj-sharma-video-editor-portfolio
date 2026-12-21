@@ -93,51 +93,6 @@ window.PROJ = [
   "local": false
  },
  {
-  "n": 3,
-  "t": "3 Reasons Why: David High-Protein Ice Cream Taste-Test Ad",
-  "y": "fSxG9_S59F0",
-  "lf": false,
-  "cats": [
-   "ugc",
-   "d2c-meta"
-  ],
-  "client": "David high-protein ice cream pints",
-  "lang": "English",
-  "sum": "A 75-second taste-test UGC ad built as “3 reasons why”: insane macros (30 g protein, 210–260 calories a pint), flavours that taste good, and an easier way to get protein. She tries vanilla bean, triple chocolate and cookie dough on camera, with numbered badges and spoon close-ups.",
-  "purpose": "Long-form UGC that keeps a 75-second taste test moving with a numbered structure",
-  "contrib": "Edit, numbered reason badges, mixed serif/sans captions, macro and texture close-ups, flavour-by-flavour pacing",
-  "tags": [
-   "UGC Ad",
-   "Food & Beverage",
-   "Taste Test"
-  ],
-  "story": {
-   "brief": "Most people won’t watch 75 seconds of anyone eating ice cream. The structure has to tell them where they are and promise there’s more.",
-   "hook": "“Three reasons why these new David pints are my go-to sweet treat” with a big gold ① badge: viewers know it’s a list and stay for all three.",
-   "script": [
-    "Promise: 3 reasons these are my go-to treat",
-    "Reason 1: 30 g protein, 210–260 calories a pint",
-    "Reason 2: the flavours actually taste good",
-    "Taste test: vanilla bean, triple chocolate, cookie dough",
-    "Reason 3: an easier way to get protein than another shake or bar",
-    "CTA: a high-protein treat that isn’t a sad diet dessert"
-   ],
-   "edit": [
-    "Gold numbered badges ①②③ mark each reason so the viewer always knows the progress",
-    "Macro shots of the open pint (you can see the vanilla specks) and spoonfuls for texture",
-    "“210 to 260” called out over the lid, so the number lands without a nutrition label",
-    "One-word caption emphasis per beat: taste good, simple, chocolate, another bar"
-   ],
-   "why": "The numbered frame turns a long video into three short ones, and the texture shots make the taste claims believable."
-  },
-  "d": "1:15",
-  "year": "2026",
-  "up": "2026-10-13T11:10:03-07:00",
-  "sec": 75,
-  "slug": "protein-ice-cream-taste-test-ad",
-  "local": false
- },
- {
   "n": 4,
   "t": "My Friend’s Mum’s Coffee: Cafely Saigon OG Story-Led UGC Ad",
   "y": "FlMux8C-Rls",

@@ -21,7 +21,7 @@ const poster = p => `assets/images/hi/${p.y}.jpg`;
 const SHORT = [PROJ.find(p => p.y === HERO_ID), ...PROJ.filter(p => !p.lf && p.y !== HERO_ID)].filter(Boolean);
 const open = p => { if (p && window.__openProject) window.__openProject(p.y); };
 /* the strongest short-form cuts; shuffled once per page load so the ribbon board and the tunnel never repeat each other */
-const BEST_IDS = ['bl-bali-protein', 'ai-05', '_-4noehZq8I', 'PzYT1kpQOms', 'hJQpDCiOeAE', 'ai-03', 'fSxG9_S59F0', '3CpnoEG3v5w', 'xGTHW280XRo', '6DgyP7P9r6Y', 'bl-wellness-bogo', 'ai-06', 'CqfDNE7-k-U', 'FlMux8C-Rls', 'oRjEKVOdTRk', 'ai-02', 'bl-clear-protein', '1C8wSecJ2Gg'];
+const BEST_IDS = ['bl-bali-protein', 'ai-05', '_-4noehZq8I', 'PzYT1kpQOms', 'hJQpDCiOeAE', 'ai-03', '3CpnoEG3v5w', 'xGTHW280XRo', '6DgyP7P9r6Y', 'bl-wellness-bogo', 'ai-06', 'CqfDNE7-k-U', 'FlMux8C-Rls', 'oRjEKVOdTRk', 'ai-02', 'bl-clear-protein', '1C8wSecJ2Gg'];
 const BEST = (() => { const a = BEST_IDS.map(id => PROJ.find(p => p.y === id)).filter(Boolean); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })();
 /* every card can play its own silent loop (media/<id>-loop.mp4, made by tools/make-media.sh) */
 const loopVideo = (p, onFirstFrame) => {

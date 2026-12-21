@@ -112,7 +112,6 @@ export const ARTICLES = [
       ['Proof and promise: show the result or the structure first', [
         ['hooks', [
           ['or90OeGLYc0', 'Proof before advice', 'A score counter rolling to 241/250 earns the right to give study advice.'],
-          ['fSxG9_S59F0', 'Promise a list', '“Three reasons why” with a big ① badge tells viewers how long to stay and what they get.'],
           ['3CpnoEG3v5w', 'Bold opinion', '“I don’t believe in damage control anymore” is a stance people want explained.']
         ]]
       ]],
