@@ -754,20 +754,40 @@
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
 
-/* story videos (showreel + how I cut): overlay play button, sound on */
+/* showreel: autoplays when it scrolls into view. Sound is on whenever the browser
+   allows it (the visitor has clicked/tapped the site); otherwise it plays muted with a
+   "Tap for sound" button. Pauses when scrolled away. */
 (() => {
   const figs = [...document.querySelectorAll('figure.story-reel')];
   figs.forEach(fig => {
     const v = fig.querySelector('video'), b = fig.querySelector('.sr-play');
     if (!v || !b) return;
-    b.addEventListener('click', () => { figs.forEach(o => { const ov = o.querySelector('video'); if (ov && ov !== v) ov.pause(); }); v.muted = false; v.play().catch(() => {}); });
-    v.addEventListener('play', () => { fig.classList.add('playing'); v.controls = true; });
-    v.addEventListener('ended', () => { fig.classList.remove('playing'); v.controls = false; v.load(); });
+    v.preload = 'metadata';
+    const snd = document.createElement('button');
+    snd.type = 'button'; snd.className = 'sr-sound mono'; snd.setAttribute('data-cursor', 'play');
+    snd.innerHTML = '<span aria-hidden="true">🔊</span> Tap for sound';
+    fig.querySelector('.sr-frame').appendChild(snd);
+    const playing = () => { fig.classList.add('playing'); fig.classList.toggle('muted', v.muted); v.controls = !v.muted; };
+    const withSound = (restart) => { if (restart) v.currentTime = 0; v.muted = false; return v.play().then(playing); };
+    const tryPlay = () => withSound(false).catch(() => { v.muted = true; return v.play().then(playing).catch(() => {}); });
+    b.addEventListener('click', () => { figs.forEach(o => { const ov = o.querySelector('video'); if (ov && ov !== v) ov.pause(); }); withSound(v.muted && v.currentTime > 0.5).catch(() => {}); });
+    snd.addEventListener('click', () => withSound(true).catch(() => {}));
+    v.addEventListener('volumechange', () => { fig.classList.toggle('muted', v.muted); if (!v.muted) v.controls = true; });
+    v.addEventListener('play', playing);
+    v.addEventListener('ended', () => { fig.classList.remove('playing', 'muted'); v.controls = false; v.currentTime = 0; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && e.intersectionRatio >= 0.55) { if (v.paused && !v.ended) tryPlay(); }
+        else if (!e.isIntersecting || e.intersectionRatio < 0.2) { if (!v.paused) v.pause(); }
+      }), {threshold: [0, 0.2, 0.55]}).observe(fig);
+    }
   });
   document.querySelectorAll('[data-story-jump]').forEach(a => a.addEventListener('click', e => {
-    const fig = document.querySelector(a.getAttribute('href')) || document.getElementById('story');
+    const fig = document.querySelector(a.getAttribute('href'));
     if (!fig) return;
     e.preventDefault();
+    const v = fig.querySelector('video');
+    if (v) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); }  // the click itself allows sound
     if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(fig, { offset: -Math.max(80, (innerHeight - fig.offsetHeight) / 2) }); else fig.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
 })();

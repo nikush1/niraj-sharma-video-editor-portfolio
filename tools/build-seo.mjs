@@ -16,7 +16,7 @@ import { ARTICLES, SVGS } from './data/articles.mjs';
 const SITE = 'https://nirajvisuals.in';           // change if the domain changes
 const GA_ID = 'G-PBWNPH0W3T';                     // Google Analytics id from the old site ('' turns analytics off)
 const HERO_ID = '_-4noehZq8I';                    // must match main.js
-const V = '30';                                    // keep equal to the styles.css?v= number in index.html
+const V = '31';                                    // keep equal to the styles.css?v= number in index.html
 const PHONE = '919693574910';
 const WA = `https://wa.me/${PHONE}?text=` + encodeURIComponent('Hi Niraj, I want to discuss video editing');
 const MAIL = 'nirajsharma.work@gmail.com';
