@@ -1713,5 +1713,182 @@ window.PROJ = [
   "sec": 77,
   "slug": "beastlife-festive-sale-horror-spoof-sound-design",
   "local": true
+ },
+ {
+  "n": 39,
+  "t": "“Dabba Khaali Aaya”: Basil Kids’ Lunchbox AI Spec Ad",
+  "y": "ai-08",
+  "lf": false,
+  "cats": [
+   "ai-influencer",
+   "d2c-meta"
+  ],
+  "client": "Basil kids’ lunchboxes (spec ad)",
+  "lang": "Hindi / English",
+  "sum": "A 20-second Hinglish spec ad for Basil’s leakproof steel bento. An AI mom I generated holds up an empty lunchbox (“for the first time it came back empty!”), packs dal, sabzi and roti into the three sections, flips it upside down to prove nothing spills, and her son opens it himself and asks for the same dabba tomorrow. Every person and shot is AI, made with Muse Video from character and product reference cards.",
+  "purpose": "Show how a D2C kids’ brand can get a believable mom-testimonial ad without a shoot",
+  "contrib": "Script, AI mom and son characters, all AI shots matched to the real product, edit, pill captions, proof chips, end card",
+  "tags": [
+   "AI UGC",
+   "Spec Ad",
+   "Kids D2C"
+  ],
+  "story": {
+   "brief": "Basil sells steel lunchboxes to Indian parents. The ad has to feel like a real mom’s phone video, keep the real product (blue astronaut lid, three steel sections) accurate in every shot, and land three claims in 20 seconds: no mixing, no leaks, kids love it.",
+   "hook": "A mom holds an empty steel lunchbox to the camera, eyes wide: “Pehli baar… dabba poora khaali wapas aaya!” Every parent knows the half-eaten lunch, so the empty box is the surprise.",
+   "script": [
+    "Hook: the lunchbox came back empty for the first time",
+    "Feature: dal, sabzi, roti in three sections, nothing mixes",
+    "Proof: flip it, shake it, not a drop falls",
+    "Kid moment: he opens it himself and finishes it",
+    "Payoff: “Mumma, same dabba tomorrow!”",
+    "Close: Basil, designed for kids · 304 steel, leakproof, kid-approved"
+   ],
+   "edit": [
+    "Character and product reference cards so the mom, the son and the box stay the same in every AI shot",
+    "Navy pill captions with one lime keyword (EMPTY, Nothing mixes, themselves) so the claim reads with the sound off",
+    "The upside-down shake kept as one unbroken shot, because the leak test only convinces if nothing is cut",
+    "Proof chips (304 steel · Leakproof · Kid-approved) and a lime “Shop at yourbasil.com” button on the hero shot, with a small “Spec ad” label throughout"
+   ],
+   "why": "It sells through the parent’s relief and the child’s reaction, not specs, and the leak test gives viewers proof instead of a promise."
+  },
+  "d": "0:20",
+  "year": "2026",
+  "up": "2026-12-22T01:46:00+05:30",
+  "sec": 20,
+  "slug": "basil-lunchbox-ai-spec-ad",
+  "local": true
+ },
+ {
+  "n": 40,
+  "t": "My New Year’s Resolution in Dallas: ConnectPlayers AI Tennis Ad",
+  "y": "ai-09",
+  "lf": false,
+  "cats": [
+   "ai-influencer",
+   "d2c-meta"
+  ],
+  "client": "ConnectPlayers New Year campaign",
+  "lang": "English",
+  "sum": "A 16-second New Year ad for ConnectPlayers, an app for finding sports partners. An AI presenter at a Dallas tennis court says her resolution is to actually play more tennis. Last year everyone cancelled on her, so this year she found players near her on ConnectPlayers. Week one, done. Part of a New Year campaign cut for four US and Canadian cities.",
+  "purpose": "Ride the New Year resolution moment and turn “no one to play with” into an app download",
+  "contrib": "AI presenter and court footage, edit, word-by-word captions, city slam, cancelled-chat bubbles, app screens, New Year end slate",
+  "tags": [
+   "AI UGC",
+   "App Install",
+   "Meta Ads"
+  ],
+  "story": {
+   "brief": "ConnectPlayers wanted seasonal creatives for the New Year. Each city gets its own version, so the city has to be spoken and shown, and the app has to appear early enough that the viewer knows what is being sold.",
+   "hook": "“me on Jan 1st, finally keeping my resolution 🎾” in a native top box, then DALLAS slams in green over the skyline behind her.",
+   "script": [
+    "Hook: my New Year’s resolution in Dallas, actually play more tennis",
+    "Problem: last year everyone kept cancelling on me",
+    "Solution: this year I found players near me on ConnectPlayers",
+    "Payoff: week one, done",
+    "End slate: New Year. New game partner. 70,000+ players, ★4.6, free"
+   ],
+   "edit": [
+    "Karaoke captions with green keyword highlights and a big city slam with a map pin",
+    "Chat bubbles popping in (“tennis sat?” “can’t, sorry 😅” “next week?”) to show the cancelling",
+    "Full-screen app screens: Nearby Players in Dallas, then the Say Hi chat",
+    "She walks onto the court on “week one”, then a white New Year end slate with store badges"
+   ],
+   "why": "Everyone makes a resolution in January and most break it alone. The ad names that, shows the app fixing it in two screens, and the city makes it feel local."
+  },
+  "d": "0:16",
+  "year": "2026",
+  "up": "2026-12-21T19:34:00+05:30",
+  "sec": 16,
+  "slug": "connectplayers-new-year-tennis-dallas-ai-ad",
+  "local": true
+ },
+ {
+  "n": 41,
+  "t": "Your Han Kang Cheat Code: Audible Book Recommendation UGC Ad",
+  "y": "hankang-audible",
+  "lf": false,
+  "cats": [
+   "ugc",
+   "creator"
+  ],
+  "client": "Audible India (creator promotion)",
+  "lang": "English",
+  "sum": "A 72-second UGC ad for Audible. A book creator gives you a three-book Han Kang listening order: The Vegetarian, then Greek Lessons, then Human Acts, each pitched in one line. He then tells you to press play on Audible on your phone and comment “OFFER” to get a membership at ₹5 a month for the first three months.",
+  "purpose": "Turn a book recommendation into Audible sign-ups through a comment-for-link offer",
+  "contrib": "Edit, serif and italic keyword captions, animated book covers, listening-order checklist, audio waveforms, comment and DM mock-ups, Audible app screens, end CTA",
+  "tags": [
+   "UGC Ad",
+   "Audible",
+   "Books"
+  ],
+  "story": {
+   "brief": "A creator promotes Audible through books, not features. The edit has to make three literary novels feel gripping in about 45 seconds, then switch to the offer without feeling like an ad break.",
+   "hook": "“A woman stops eating MEAT, and it’ll turn out to be the most disturbing story you’ll ever come across.” MEAT and Disturbing land in big serif type behind and above him.",
+   "script": [
+    "Hook: the plot of The Vegetarian in one line",
+    "Next: Greek Lessons, a woman who can’t speak and a man who can’t see",
+    "Then: Human Acts, a teenage boy searching for his friend",
+    "Sum-up: three books, strange, tender, devastating, your Han Kang cheat code",
+    "Why Audible: press play on your phone, no other device needed",
+    "CTA: comment “OFFER” for Audible at ₹5/month for three months"
+   ],
+   "edit": [
+    "One keyword per line in a serif italic (meat, disturbing, cheat code) so the captions read like a book",
+    "Book covers on a soft lilac card each time a title is named, plus a listening-order checklist that ticks off as he goes",
+    "Small motion pieces for the plots: “speak.” struck through, two figures on a globe failing to connect, audio waveforms",
+    "The ending acts out the CTA: an empty comments sheet, then a DM with the Audible link, with a yellow “Comment OFFER” box under his face"
+   ],
+   "why": "Three short plots make you want the books, and the checklist makes it a listening plan. Acting out the comment-and-DM flow shows exactly how to claim the offer."
+  },
+  "d": "1:12",
+  "year": "2026",
+  "up": "2026-12-21T13:28:00+05:30",
+  "sec": 72,
+  "slug": "han-kang-audible-book-ugc-ad",
+  "local": true
+ },
+ {
+  "n": 42,
+  "t": "My AI Double Unboxes a MacBook Pro M5: AI Unboxing Reel",
+  "y": "ai-10",
+  "lf": false,
+  "cats": [
+   "ai-influencer"
+  ],
+  "client": "Personal AI project (not affiliated with Apple)",
+  "lang": "No dialogue",
+  "sum": "A 28-second unboxing reel where the person is an AI version of me, in my real rented room. He walks in with an Apple bag, pulls the seal strips, lifts the lid, boots the MacBook Pro to the “hello” screen and finishes on the MagSafe cable. The footage was generated with Higgsfield from a real clip of my room and photos of my face, then cut in Premiere like a creator’s phone vlog.",
+  "purpose": "Show that AI can produce a believable, phone-shot creator unboxing of a real person without a shoot",
+  "contrib": "Reference clip and photos, shot-by-shot prompts, AI generation, Premiere edit with punch-ins, pacing and sound",
+  "tags": [
+   "AI Video",
+   "Digital Double",
+   "Unboxing"
+  ],
+  "story": {
+   "brief": "Brands want creator unboxings without shipping products or booking shoots. The test: can AI make an unboxing that looks like a real person’s phone video, with the right packaging steps, and can the edit make it feel like a creator reel?",
+   "hook": "The door opens and morning light floods in as he walks in holding a white Apple bag. It looks like any creator’s phone clip, not AI.",
+   "script": [
+    "Entry: through the door with the Apple bag",
+    "Unbox: pull both seal tabs, lift the lid",
+    "Reveal: the MacBook Pro under the paper wrap",
+    "Boot: the Apple logo, then the colourful “hello” screen",
+    "Close: the MagSafe cable from the box"
+   ],
+   "edit": [
+    "Started from a real clip of my room and face photos, so the AI version matches the real room and the real me",
+    "Wrote the unboxing beat by beat to match how a real Apple box opens (paper tabs, no plastic, a slow lid)",
+    "Punch-in close-ups and jump cuts in Premiere to keep the pace of a phone vlog",
+    "The boot-up and “hello” screen moved up as the payoff, then the cable as a closing beat, with real room and packaging sounds"
+   ],
+   "why": "It sells the feeling of a real first unboxing: natural light, a real room and a quiet reaction. If the face, hands and box hold up, AI can stand in for a product shoot."
+  },
+  "d": "0:28",
+  "year": "2026",
+  "up": "2026-12-22T00:21:00+05:30",
+  "sec": 28,
+  "slug": "ai-double-macbook-pro-m5-unboxing",
+  "local": true
  }
 ];
