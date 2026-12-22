@@ -16,7 +16,7 @@ import { REVIEWS } from './data/reviews.mjs';
 
 const SITE = 'https://nirajvisuals.in';           // change if the domain changes
 const GA_ID = 'G-PBWNPH0W3T';                     // Google Analytics id from the old site ('' turns analytics off)
-const HERO_ID = '_-4noehZq8I';                    // must match main.js
+const HERO_ID = 'PzYT1kpQOms';                    // must match main.js
 const V = '32';                                    // keep equal to the styles.css?v= number in index.html
 const PHONE = '919693574910';
 const WA = `https://wa.me/${PHONE}?text=` + encodeURIComponent('Hi Niraj, I want to discuss video editing');
@@ -86,8 +86,8 @@ const GENERAL_FAQS = [
 const chips = a => a.map(c => `<span class="chip">${esc(c)}</span>`).join('');
 // the work deck on the home page: five categories, every project in exactly one
 const DECK = [
-  ['ads', 'D2C & Meta ads', 'Performance ads that turn a product claim into a reason to buy. My Meta ads average 1.8–2.2x ROAS.', ['bl-bali-protein', 'whiteline-stock', 'bl-clear-protein', 'bl-wellness-bogo', '_-4noehZq8I', 'hJQpDCiOeAE', '2dxQdMYQ0Xo', 'DwVaIbKH3oo', 'qv5gOU396iM']],
-  ['ugc', 'UGC ads', 'Creator footage cut into hook-first ads for Meta, Reels and Shorts.', ['hankang-audible', 'kencos-pocket', 'PzYT1kpQOms', 'CqfDNE7-k-U', 'FlMux8C-Rls', 'X6TkWMEiLxM']],
+  ['ugc', 'UGC ads', 'Creator footage cut into hook-first ads for Meta, Reels and Shorts.', ['PzYT1kpQOms', 'CqfDNE7-k-U', 'FlMux8C-Rls', 'hankang-audible', 'kencos-pocket', 'X6TkWMEiLxM']],
+  ['ads', 'D2C & Meta ads', 'Performance ads that turn a product claim into a reason to buy. My Meta ads average 1.8–2.2x ROAS.', ['2dxQdMYQ0Xo', 'whiteline-stock', 'qv5gOU396iM', 'bl-bali-protein', 'DwVaIbKH3oo', '_-4noehZq8I', 'bl-clear-protein', 'hJQpDCiOeAE', 'bl-wellness-bogo']],
   ['ai', 'AI influencer ads', 'AI creators, AI product demos and cinematic AI skits I generated and edited: no shoot, just ads that feel native to the feed.', ['ai-08', 'ai-09', 'ai-10', 'ai-01', 'ai-02', 'ai-03', 'ai-04', 'ai-07', 'ai-05', 'ai-06']],
   ['brand', 'Brand films & collabs', 'Tours, promos and creator collabs that sell a place or a feeling.', ['xGTHW280XRo', 'CeClU1i5ToI', '3CpnoEG3v5w']],
   ['films', 'Brand spoofs & sound design', 'Cinematic BeastLife brand films where I did the sound: SFX, background music, dialogue enhancement and the final mix.', ['bl-spoof-protein-summon', 'bl-spoof-festive-horror']],
@@ -223,12 +223,12 @@ write('/work/', shell({ title: 'Video Editing Case Studies | Niraj Kumar Sharma'
 
 /* ---------- /services/ ---------- */
 const PANELS = [
-  { who: 'For D2C brands & e-commerce teams', t: 'D2C & Meta ads', d: 'A strong opening. A clear product story. A reason to act. I turn your footage into ads built around the message that matters.', tags: ['Product demos', 'Direct response', 'Meta ads'], href: '/services/meta-ads-video-editing/', link: 'Explore ad editing', y: '_-4noehZq8I' },
+  { who: 'For D2C brands & e-commerce teams', t: 'D2C & Meta ads', d: 'A strong opening. A clear product story. A reason to act. I turn your footage into ads built around the message that matters.', tags: ['Product demos', 'Direct response', 'Meta ads'], href: '/services/meta-ads-video-editing/', link: 'Explore ad editing', y: '2dxQdMYQ0Xo' },
   { who: 'For brands & performance agencies', t: 'UGC. More possibilities', d: 'One batch of creator footage can tell more than one story. Let’s find the hooks, change the pace and make different angles worth testing.', tags: ['Creator-led edits', 'Hook variations', 'Captions & CTAs'], href: '/services/ugc-video-editing/', link: 'Explore UGC editing', y: 'PzYT1kpQOms' },
   { who: 'For brands without a shoot', t: 'AI UGC & AI influencers', d: 'No creator, no location, no camera. I generate the person and the scenes, then edit them into ads that feel native to the feed.', tags: ['AI creators', 'AI product scenes', 'Offer ads'], href: '/services/ai-ugc-ads/', link: 'Explore AI UGC', y: 'ai-09' },
   { who: 'For creators & social teams', t: 'Reels & Shorts', d: 'Explainers, finance, education, books and lifestyle: vertical videos with a hook, a payoff and captions that work on mute.', tags: ['Reels', 'Shorts', 'Hindi & English'], href: '/services/reels-shorts-editing/', link: 'Explore short-form', y: '6DgyP7P9r6Y' },
   { who: 'For podcasts & channels', t: 'YouTube & podcasts', d: 'Long conversations made easy to follow: cold-open hooks, multicam switching, title sequences and reaction cutaways.', tags: ['Podcasts', 'Vlogs', 'Multicam'], href: '/services/youtube-podcast-editing/', link: 'Explore long-form', y: 'HTPKNvnLcF8' },
-  { who: 'For ongoing brand & agency partnerships', t: 'Your ongoing editor', d: 'Keep the ideas moving with a monthly editing plan. We agree the scope, organise the footage and feedback, then build the next batch together.', tags: ['Monthly batches', 'Creative variations', 'Ongoing support'], href: '/contact/', link: 'Plan your next batch', y: 'bl-bali-protein' }
+  { who: 'For ongoing brand & agency partnerships', t: 'Your ongoing editor', d: 'Keep the ideas moving with a monthly editing plan. We agree the scope, organise the footage and feedback, then build the next batch together.', tags: ['Monthly batches', 'Creative variations', 'Ongoing support'], href: '/contact/', link: 'Plan your next batch', y: 'whiteline-stock' }
 ].map((s, i) => ({ ...s, n: pad(i + 1) }));
 const svcDesc = 'Video editing services for brands, agencies and creators: Meta ads, UGC, AI UGC, Reels and Shorts, YouTube podcasts and monthly support. Send a brief.';
 write('/services/', shell({ title: 'D2C, Meta Ads & UGC Video Editing Services | Niraj Sharma', desc: svcDesc, path: '/services/', right: 'SERVICES',

@@ -7,7 +7,7 @@ export const SERVICE_PAGES = [
     eyebrow: 'D2C brands · Performance agencies',
     intro: 'Turn product footage, creator clips and a clear brief into video ads built around one message. I’m Niraj Kumar Sharma, in-house video editor at BeastLife, based in Delhi NCR and working with brands and agencies internationally. The Meta ads I’ve edited average 1.8–2.2x ROAS.',
     examplesTitle: 'Meta ads I’ve edited',
-    exampleProjectIds: ['_-4noehZq8I', 'hJQpDCiOeAE', 'bl-bali-protein', 'whiteline-stock', '2dxQdMYQ0Xo', 'DwVaIbKH3oo', 'bl-clear-protein', 'qv5gOU396iM'],
+    exampleProjectIds: ['2dxQdMYQ0Xo', 'whiteline-stock', '_-4noehZq8I', 'qv5gOU396iM', 'DwVaIbKH3oo', 'bl-bali-protein', 'hJQpDCiOeAE', 'bl-clear-protein'],
     sections: [
       {
         title: 'Give each ad a clear job',

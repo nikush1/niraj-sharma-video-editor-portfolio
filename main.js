@@ -21,7 +21,7 @@
   const PROJ = window.PROJ || [];
   const poster = p => `assets/images/hi/${p.y}.jpg`;   // sharp local frames (tools/fetch-thumbs: oar2 for Shorts, maxres for long-form)
   const byId = id => PROJ.find(p => p.y === id);
-  const HERO_ID = '_-4noehZq8I';
+  const HERO_ID = 'PzYT1kpQOms';
   const SHORT = [byId(HERO_ID), ...PROJ.filter(p => !p.lf && p.y !== HERO_ID)].filter(Boolean);
   const LONG = PROJ.filter(p => p.lf);
   SHORT.forEach((p, i) => { p.no = i + 1; }); LONG.forEach((p, i) => { p.no = SHORT.length + i + 1; });

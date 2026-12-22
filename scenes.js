@@ -16,13 +16,14 @@ const coarse = matchMedia('(pointer: coarse)').matches;
 const DPR = () => Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2);
 
 const PROJ = window.PROJ || [];
-const HERO_ID = '_-4noehZq8I';
+const HERO_ID = 'PzYT1kpQOms';
 const poster = p => `assets/images/hi/${p.y}.jpg`;
 const SHORT = [PROJ.find(p => p.y === HERO_ID), ...PROJ.filter(p => !p.lf && p.y !== HERO_ID)].filter(Boolean);
 const open = p => { if (p && window.__openProject) window.__openProject(p.y); };
 /* the strongest short-form cuts; shuffled once per page load so the ribbon board and the tunnel never repeat each other */
-const BEST_IDS = ['bl-bali-protein', 'ai-05', '_-4noehZq8I', 'PzYT1kpQOms', 'hJQpDCiOeAE', 'ai-03', '3CpnoEG3v5w', 'xGTHW280XRo', '6DgyP7P9r6Y', 'bl-wellness-bogo', 'ai-06', 'CqfDNE7-k-U', 'FlMux8C-Rls', 'oRjEKVOdTRk', 'ai-02', 'bl-clear-protein', '1C8wSecJ2Gg'];
-const BEST = (() => { const a = BEST_IDS.map(id => PROJ.find(p => p.y === id)).filter(Boolean); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })();
+const pick = ids => { const a = ids.map(id => PROJ.find(p => p.y === id)).filter(Boolean); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// the six featured cuts are always six different brands (one BeastLife); the rest of the pool follows
+const BEST = [...pick(['PzYT1kpQOms', 'CqfDNE7-k-U', 'FlMux8C-Rls', '2dxQdMYQ0Xo', 'hankang-audible', 'bl-bali-protein']), ...pick(['ai-05', '_-4noehZq8I', 'hJQpDCiOeAE', 'ai-03', '3CpnoEG3v5w', 'xGTHW280XRo', '6DgyP7P9r6Y', 'ai-08', 'ai-09', 'kencos-pocket', 'whiteline-stock', 'oRjEKVOdTRk', '1C8wSecJ2Gg'])];
 /* every card can play its own silent loop (media/<id>-loop.mp4, made by tools/make-media.sh) */
 const loopVideo = (p, onFirstFrame) => {
   const v = document.createElement('video');

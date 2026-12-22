@@ -138,6 +138,51 @@ window.PROJ = [
   "local": false
  },
  {
+  "n": 41,
+  "t": "Your Han Kang Cheat Code: Audible Book Recommendation UGC Ad",
+  "y": "hankang-audible",
+  "lf": false,
+  "cats": [
+   "ugc",
+   "creator"
+  ],
+  "client": "Audible India (creator promotion)",
+  "lang": "English",
+  "sum": "A 72-second UGC ad for Audible. A book creator gives you a three-book Han Kang listening order: The Vegetarian, then Greek Lessons, then Human Acts, each pitched in one line. He then tells you to press play on Audible on your phone and comment “OFFER” to get a membership at ₹5 a month for the first three months.",
+  "purpose": "Turn a book recommendation into Audible sign-ups through a comment-for-link offer",
+  "contrib": "Edit, serif and italic keyword captions, animated book covers, listening-order checklist, audio waveforms, comment and DM mock-ups, Audible app screens, end CTA",
+  "tags": [
+   "UGC Ad",
+   "Audible",
+   "Books"
+  ],
+  "story": {
+   "brief": "A creator promotes Audible through books, not features. The edit has to make three literary novels feel gripping in about 45 seconds, then switch to the offer without feeling like an ad break.",
+   "hook": "“A woman stops eating MEAT, and it’ll turn out to be the most disturbing story you’ll ever come across.” MEAT and Disturbing land in big serif type behind and above him.",
+   "script": [
+    "Hook: the plot of The Vegetarian in one line",
+    "Next: Greek Lessons, a woman who can’t speak and a man who can’t see",
+    "Then: Human Acts, a teenage boy searching for his friend",
+    "Sum-up: three books, strange, tender, devastating, your Han Kang cheat code",
+    "Why Audible: press play on your phone, no other device needed",
+    "CTA: comment “OFFER” for Audible at ₹5/month for three months"
+   ],
+   "edit": [
+    "One keyword per line in a serif italic (meat, disturbing, cheat code) so the captions read like a book",
+    "Book covers on a soft lilac card each time a title is named, plus a listening-order checklist that ticks off as he goes",
+    "Small motion pieces for the plots: “speak.” struck through, two figures on a globe failing to connect, audio waveforms",
+    "The ending acts out the CTA: an empty comments sheet, then a DM with the Audible link, with a yellow “Comment OFFER” box under his face"
+   ],
+   "why": "Three short plots make you want the books, and the checklist makes it a listening plan. Acting out the comment-and-DM flow shows exactly how to claim the offer."
+  },
+  "d": "1:12",
+  "year": "2026",
+  "up": "2026-12-21T13:28:00+05:30",
+  "sec": 72,
+  "slug": "han-kang-audible-book-ugc-ad",
+  "local": true
+ },
+ {
   "n": 5,
   "t": "“This Is Olivia”: Laundrin’ Fabric Refresher Story Ad",
   "y": "X6TkWMEiLxM",
@@ -1756,51 +1801,6 @@ window.PROJ = [
   "up": "2026-12-21T19:34:00+05:30",
   "sec": 16,
   "slug": "connectplayers-new-year-tennis-dallas-ai-ad",
-  "local": true
- },
- {
-  "n": 41,
-  "t": "Your Han Kang Cheat Code: Audible Book Recommendation UGC Ad",
-  "y": "hankang-audible",
-  "lf": false,
-  "cats": [
-   "ugc",
-   "creator"
-  ],
-  "client": "Audible India (creator promotion)",
-  "lang": "English",
-  "sum": "A 72-second UGC ad for Audible. A book creator gives you a three-book Han Kang listening order: The Vegetarian, then Greek Lessons, then Human Acts, each pitched in one line. He then tells you to press play on Audible on your phone and comment “OFFER” to get a membership at ₹5 a month for the first three months.",
-  "purpose": "Turn a book recommendation into Audible sign-ups through a comment-for-link offer",
-  "contrib": "Edit, serif and italic keyword captions, animated book covers, listening-order checklist, audio waveforms, comment and DM mock-ups, Audible app screens, end CTA",
-  "tags": [
-   "UGC Ad",
-   "Audible",
-   "Books"
-  ],
-  "story": {
-   "brief": "A creator promotes Audible through books, not features. The edit has to make three literary novels feel gripping in about 45 seconds, then switch to the offer without feeling like an ad break.",
-   "hook": "“A woman stops eating MEAT, and it’ll turn out to be the most disturbing story you’ll ever come across.” MEAT and Disturbing land in big serif type behind and above him.",
-   "script": [
-    "Hook: the plot of The Vegetarian in one line",
-    "Next: Greek Lessons, a woman who can’t speak and a man who can’t see",
-    "Then: Human Acts, a teenage boy searching for his friend",
-    "Sum-up: three books, strange, tender, devastating, your Han Kang cheat code",
-    "Why Audible: press play on your phone, no other device needed",
-    "CTA: comment “OFFER” for Audible at ₹5/month for three months"
-   ],
-   "edit": [
-    "One keyword per line in a serif italic (meat, disturbing, cheat code) so the captions read like a book",
-    "Book covers on a soft lilac card each time a title is named, plus a listening-order checklist that ticks off as he goes",
-    "Small motion pieces for the plots: “speak.” struck through, two figures on a globe failing to connect, audio waveforms",
-    "The ending acts out the CTA: an empty comments sheet, then a DM with the Audible link, with a yellow “Comment OFFER” box under his face"
-   ],
-   "why": "Three short plots make you want the books, and the checklist makes it a listening plan. Acting out the comment-and-DM flow shows exactly how to claim the offer."
-  },
-  "d": "1:12",
-  "year": "2026",
-  "up": "2026-12-21T13:28:00+05:30",
-  "sec": 72,
-  "slug": "han-kang-audible-book-ugc-ad",
   "local": true
  },
  {
