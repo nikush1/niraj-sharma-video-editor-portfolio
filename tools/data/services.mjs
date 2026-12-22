@@ -5,8 +5,9 @@ export const SERVICE_PAGES = [
     title: 'Meta Ads Video Editing for D2C Brands | Niraj Kumar Sharma',
     description: 'Meta ads video editing for D2C brands and agencies: product demos, offer-led creatives and hook variations, with a clear brief and organised handoff.',
     eyebrow: 'D2C brands · Performance agencies',
-    intro: 'Turn product footage, creator clips and a clear brief into video ads built around one message. I’m Niraj Kumar Sharma, a Video Editor Executive at BeastLife, based in Delhi NCR and working with brands and agencies internationally.',
-    exampleProjectIds: ['_-4noehZq8I', 'hJQpDCiOeAE', 'DwVaIbKH3oo'],
+    intro: 'Turn product footage, creator clips and a clear brief into video ads built around one message. I’m Niraj Kumar Sharma, in-house video editor at BeastLife, based in Delhi NCR and working with brands and agencies internationally. The Meta ads I’ve edited average 1.8–2.2x ROAS.',
+    examplesTitle: 'Meta ads I’ve edited',
+    exampleProjectIds: ['_-4noehZq8I', 'hJQpDCiOeAE', 'bl-bali-protein', 'whiteline-stock', '2dxQdMYQ0Xo', 'DwVaIbKH3oo', 'bl-clear-protein', 'qv5gOU396iM'],
     sections: [
       {
         title: 'Give each ad a clear job',
@@ -61,8 +62,9 @@ export const SERVICE_PAGES = [
     title: 'UGC Video Editing for Brands & Agencies | Niraj Kumar Sharma',
     description: 'UGC video editing for brands and agencies: shape supplied creator footage into clear stories with captions, supporting footage and creative variations.',
     eyebrow: 'Creator footage · Brand stories',
-    intro: 'Make your creator footage easier to follow while keeping the speaker’s natural voice. I’m Niraj Kumar Sharma, a Video Editor Executive at BeastLife. I edit UGC and short-form brand content for teams in India and internationally.',
-    exampleProjectIds: [],
+    intro: 'Make your creator footage easier to follow while keeping the speaker’s natural voice. I’m Niraj Kumar Sharma, in-house video editor at BeastLife. I edit UGC and short-form brand content for teams in India and internationally.',
+    examplesTitle: 'UGC ads I’ve edited',
+    exampleProjectIds: ['PzYT1kpQOms', 'CqfDNE7-k-U', 'kencos-pocket', 'hankang-audible'],
     sections: [
       {
         title: 'Build the story around the speaker',
@@ -108,8 +110,181 @@ export const SERVICE_PAGES = [
         answer: 'Yes, if the material supports it. We can select alternative hooks or reorder a story while preserving the speaker’s meaning and approved claims.',
       },
     ],
-    relatedSlug: 'meta-ads-video-editing',
-    relatedLabel: 'Explore Meta ads video editing',
+    relatedSlug: 'ai-ugc-ads',
+    relatedLabel: 'No creator footage? See AI UGC ads',
+  },
+  {
+    slug: 'ai-ugc-ads',
+    name: 'AI UGC ads & AI influencer videos',
+    title: 'AI UGC Ads & AI Influencer Videos for Brands | Niraj Sharma',
+    description: 'AI UGC ads and AI influencer videos for D2C brands: AI creators, product scenes and offer ads, generated and edited by one person. See real examples.',
+    eyebrow: 'No shoot · No creator booking',
+    intro: 'Test a new face, setting or offer without booking a creator. I’m Niraj Kumar Sharma, a video editor who generates the AI creator and scenes, then edits them like a real ad: hook first, captions, sound, price and call to action.',
+    examplesTitle: 'AI ads I generated and edited',
+    exampleProjectIds: ['ai-08', 'ai-09', 'ai-01', 'ai-03', 'ai-05', 'ai-06', 'ai-04', 'ai-10'],
+    sections: [
+      {
+        title: 'When AI UGC is the right choice',
+        items: [
+          'You need an offer ad quickly and there is no time to book a creator.',
+          'You want to compare different presenters, settings or openings before paying for a shoot.',
+          'The idea is too expensive to film: a plane, a chase, a store after hours.',
+          'You already have creator footage and want AI scenes to fill the gaps.',
+        ],
+      },
+      {
+        title: 'What I make',
+        items: [
+          'AI influencer ads: a generated creator talking to camera about your product or offer.',
+          'AI product scenes: your real product placed in a kitchen, gym, street or studio.',
+          'Cinematic AI skits, generated shot by shot and cut into one story.',
+          'Hindi, English and Hinglish versions, with captions and 9:16, 1:1 or 16:9 exports as agreed.',
+        ],
+      },
+      {
+        title: 'How the work runs',
+        paragraphs: [
+          'Send product photos, the offer, approved claims and one or two reference ads. We agree the presenter, the setting and the script before anything is generated, because changes are quickest at that stage.',
+          'I generate the shots with tools such as Higgsfield, Kling and Runway, reject the ones where the product, hands or lip movement look wrong, and edit what is left. You review a cut, not a folder of raw clips.',
+        ],
+      },
+      {
+        title: 'Keeping it honest',
+        paragraphs: [
+          'An AI presenter should not pretend to be a real customer or give a personal result that never happened. I write these ads as product, offer or story messages, and your team approves every claim. Ad platforms may require an AI label on realistic generated people, so check the current rules for the places you advertise.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do I need to send my product to you?',
+        answer: 'No. Clear photos of the pack from several angles are enough to start. The label is checked against your photos in every shot that shows it.',
+      },
+      {
+        question: 'Can the AI creator speak Hindi or Hinglish?',
+        answer: 'Yes. Several of the ads on this page are in Hinglish and others are in English. Share the script or the main points, and any brand names that need a specific pronunciation.',
+      },
+      {
+        question: 'Is AI UGC better than real creator footage?',
+        answer: 'They do different jobs. Real creators are stronger for genuine reviews and personal results. AI UGC is useful for offers, new angles and scenes that would be hard to film. Many brands test both.',
+      },
+      {
+        question: 'How much does an AI UGC ad cost?',
+        answer: 'It depends on the length, the number of scenes and how many versions you need. Send a brief with a reference ad and I will quote the actual scope.',
+      },
+    ],
+    relatedSlug: 'ugc-video-editing',
+    relatedLabel: 'Already have creator footage? See UGC video editing',
+  },
+  {
+    slug: 'reels-shorts-editing',
+    name: 'Instagram Reels & YouTube Shorts editing',
+    title: 'Instagram Reels & YouTube Shorts Editor | Niraj Sharma',
+    description: 'Hire an Instagram Reels and YouTube Shorts editor for hooks, captions, B-roll and sound. Finance, education, books and lifestyle reels in Hindi and English.',
+    eyebrow: 'Creators · Coaches · Social teams',
+    intro: 'Send the talking-head take and the idea. I’m Niraj Kumar Sharma, and I cut vertical videos that open on the strongest line, stay clear on mute and give people a reason to save or follow.',
+    examplesTitle: 'Reels I’ve edited',
+    exampleProjectIds: ['book-shroud', '6DgyP7P9r6Y', '1C8wSecJ2Gg', 'oRjEKVOdTRk'],
+    sections: [
+      {
+        title: 'What goes into each reel',
+        items: [
+          'An opening chosen from what you actually said, not a generic hook added on top.',
+          'Pauses and repeats removed while your natural way of speaking stays.',
+          'Word-by-word captions, placed clear of your face and the app buttons.',
+          'B-roll, graphics and sound effects where they explain or land a point.',
+        ],
+      },
+      {
+        title: 'Topics I have cut',
+        paragraphs: [
+          'Finance explainers, creator-economy stories, exam preparation, book reviews, apartment decor and product reveals. The case studies page has all of them, and the examples above link to full case studies, with the hook, the script beats and the reasons behind the edit.',
+        ],
+      },
+      {
+        title: 'What to send',
+        paragraphs: [
+          'Original camera files, the script or main points, two or three reels you like, and any logo or brand fonts. If you have several takes, send them all.',
+        ],
+      },
+      {
+        title: 'One reel or a monthly batch',
+        paragraphs: [
+          'Start with one paid edit to check the style. If it fits, we can agree a monthly number of reels, a filming and delivery rhythm, and one place for feedback, so your page keeps moving without a new conversation for every video.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can you cut reels from a long podcast or YouTube video?',
+        answer: 'Yes. Share the full video and I can suggest the moments that stand on their own, then reframe them to 9:16 with captions.',
+      },
+      {
+        question: 'Which languages do you edit in?',
+        answer: 'Hindi, English and mixed Hindi-English. Captions can be in Roman or Devanagari script, depending on your audience.',
+      },
+      {
+        question: 'Can you guarantee a reel will go viral?',
+        answer: 'No editor can. What I can control is a clear opening, tight pacing, readable captions and a payoff that matches the hook.',
+      },
+    ],
+    relatedSlug: 'youtube-podcast-editing',
+    relatedLabel: 'Need long-form too? See YouTube and podcast editing',
+  },
+  {
+    slug: 'youtube-podcast-editing',
+    name: 'YouTube & podcast video editing',
+    title: 'YouTube & Podcast Video Editor in India | Niraj Sharma',
+    description: 'YouTube and video podcast editing: cold-open hooks, multicam switching, title sequences and clean pacing. Hindi and English episodes, vlogs and interviews.',
+    eyebrow: 'Podcasts · Interviews · Vlogs',
+    intro: 'A long conversation needs a reason to keep watching. I’m Niraj Kumar Sharma, and I shape podcasts, interviews and vlogs with a cold open, clear sections and camera changes that follow the talk.',
+    examplesTitle: 'Long-form edits',
+    exampleProjectIds: ['HTPKNvnLcF8', 'ZvZzvUsiP1o', 'mXu6Hybmy3U', 'qJqqkw1suTk'],
+    sections: [
+      {
+        title: 'What an episode edit can include',
+        items: [
+          'A cold open built from the most interesting moment of the episode.',
+          'Two-camera or multicam switching, with reaction cutaways.',
+          'Title sequence, guest name cards and topic cards.',
+          'Dialogue clean-up, music and an even sound level through the episode.',
+        ],
+      },
+      {
+        title: 'Episodes I have worked on',
+        paragraphs: [
+          'A 25-minute trading podcast for Advait Corporates, a 24-minute health conversation with a gynaecologist, a 15-minute news discussion for Vistaar News and a 7-minute hackathon vlog. Each has its own case study above.',
+        ],
+      },
+      {
+        title: 'What to send',
+        paragraphs: [
+          'All camera angles, the separate audio recordings, guest names with the correct spelling, your logo and intro if you have one, and notes on anything that must be cut. If a guest needs to approve the edit, tell me before we set the date.',
+        ],
+      },
+      {
+        title: 'Get short clips from the same episode',
+        paragraphs: [
+          'One episode usually holds several moments that work alone. We can add vertical clips for Reels and Shorts to the scope, so the full episode and its promotion come from the same edit.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can you work with footage from two or three cameras?',
+        answer: 'Yes. Send every angle in full along with the clean audio, and I sync them before cutting.',
+      },
+      {
+        question: 'Do you edit Hindi podcasts?',
+        answer: 'Yes. The podcast and news examples on this page are in Hindi. I also edit in English and mixed Hindi-English.',
+      },
+      {
+        question: 'Can you edit a weekly show?',
+        answer: 'We can agree a monthly scope based on episode length, number of cameras and how many short clips you need. Send one past episode so I can quote it properly.',
+      },
+    ],
+    relatedSlug: 'reels-shorts-editing',
+    relatedLabel: 'Explore Reels and Shorts editing',
   },
 ];
 

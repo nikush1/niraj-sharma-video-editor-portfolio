@@ -1,4 +1,15 @@
 /* Niraj Sharma — portfolio. Tokens first: change the colours here. */
+/* fonts are self-hosted (assets/fonts) */
+@font-face {font-family: 'Bricolage Grotesque';font-style: normal;font-weight: 800;font-stretch: 100%;font-display: swap;src: url(/assets/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Bricolage Grotesque';font-style: normal;font-weight: 800;font-stretch: 100%;font-display: swap;src: url(/assets/fonts/bricolage-grotesque-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'DM Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/dm-mono-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'DM Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/dm-mono-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/dm-sans-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/dm-sans-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-weight: 700;font-display: swap;src: url(/assets/fonts/dm-sans-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-weight: 700;font-display: swap;src: url(/assets/fonts/dm-sans-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Kalam';font-style: normal;font-weight: 700;font-display: swap;src: url(/assets/fonts/kalam-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Kalam';font-style: normal;font-weight: 700;font-display: swap;src: url(/assets/fonts/kalam-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 :root{
   --plum:#24113B; --plum-dk:#150925; --lilac:#B9A2FF; --coral:#FF5C39; --mint:#C6F36B;
   --cream:#F6F1E7; --ink:#15121A; --paper:#F6F1E7; --stage:#D5CAF8; --black:#0B0910;
@@ -1223,3 +1234,22 @@ html[data-theme="dark"] .art-toc,html[data-theme="dark"] .art-table table,html[d
 .brief-sent[hidden]{display:none}
 .brief-sent p{margin:0 0 10px}
 .brief-sent .form-btns .btn{min-height:40px}
+
+/* ---------- 2026-12-22: audit fixes ---------- */
+.nb{white-space:nowrap}
+@media (hover:none){.only-mouse{display:none}}
+@media (max-width:560px){.cb-more{display:none}}
+.sg h3 a{color:inherit}.sg h3 a:hover,.sg p a:hover{text-decoration:underline;text-underline-offset:4px}
+.sg p a{border-bottom:1px solid currentColor}
+.hf-list{max-width:900px;margin:0 auto}
+.home-faq .doc-faq details{max-width:none;border-color:rgba(246,241,231,.28)}
+.home-faq .doc-faq p{font-size:16px;line-height:1.6;max-width:70ch;opacity:.9}
+.home-faq summary{padding:4px 0}
+.home-faq a:not(.btn){color:var(--mint);border-bottom:1px solid currentColor}
+.hf-cta{max-width:900px;margin:28px auto 0}
+.case-more{margin:34px 0 0}.case-more p a{color:var(--coral);border-bottom:1px solid currentColor}
+.svc-quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc-quotes .ew{width:auto}
+@media (max-width:900px){.svc-quotes{grid-template-columns:1fr}}
+.phone:not(.is-playing) .phone-v.has-video{display:block}.phone:not(.is-playing) .has-video video{object-fit:cover}
+.ew figcaption img{flex:none}

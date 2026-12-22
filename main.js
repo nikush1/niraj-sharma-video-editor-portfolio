@@ -28,15 +28,13 @@
   const BRANDS = {
     1: [['BeastLife', 'in-house'], ['Anakage', 'freelance'], ['Homversity', 'freelance'], ['Mercor', 'collab'], ['GrowMedia', 'performance'], ['Media Magnetix', 'editor'], ['Techstars Startup Weekend', 'event films'], ['micro1', 'ai trainer'], ['MLSA Rungta', 'lead editor']]
   };
+  // the three signed reviews live in tools/data/reviews.mjs and are printed into index.html by the build
   const REVIEWS = [
     { n: 'BeastLife', r: 'Marketing team · In-house', row: 1, x: 'Niraj turns technical product claims into ads people actually understand. Our glycemic-index comparison and leucine explainer went from lab reports to clear, scroll-stopping creatives, and he moves fast on feedback.' },
-    { n: 'Meraj Meer', r: 'CEO, VikaasGarh', i: 'review-meraj-meer.jpg', row: 1, x: 'Niraj is an exceptional editor. During Techstars Startup Weekend Dhamtari, he managed our entire video content, delivering 20+ high-quality edits for social media. His work ethic is unmatched.' },
     { n: 'Homversity', r: 'Marketing team · Freelance', row: 1, x: 'Niraj’s hostel tour showed exactly what parents and students want to see: safety, food and community, in under a minute. The cut felt premium and real at the same time.' },
     { n: 'GrowMedia', r: 'Agency lead', row: 1, x: 'Reliable on volume and deadlines. Niraj handled multiple hook variations per concept without the quality dropping, which is exactly what an agency needs.' },
     { n: 'Mercor', r: 'Brand team · Collaboration', row: 1, x: 'Niraj brought structure to the edit: a clear hook, tight pacing and captions that work with the sound off.' },
-    { n: 'Sayan Karmakar', r: 'Azure Student Intern @ Microsoft', i: 'review-sayan-karmakar.jpg', row: 2, x: 'Niraj was an invaluable Core Member and Lead Video Editor for our MLSA club. His technical skills and creative vision significantly boosted our community’s visibility.' },
     { n: 'Anakage Technologies', r: 'Team lead · Freelance', row: 2, x: 'Niraj was easy to brief and quick to deliver. He understood what we were trying to say and made it simpler and sharper on screen.' },
-    { n: 'Jamshedpurtainment', r: 'Instagram page · 68K followers', i: 'review-jamshedpurtainment.jpg', row: 2, x: 'Niraj’s edits played a key role in engaging our community of 68k followers. He understands pacing, hooks and Instagram trends, consistently delivering content that performs.' },
     { n: 'micro1', r: 'Team · AI Trainer', row: 2, x: 'Niraj brought the same attention to detail to AI training that he brings to editing: careful, consistent and quick to act on feedback.' }
   ];
   const TERM = [

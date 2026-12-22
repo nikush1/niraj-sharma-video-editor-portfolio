@@ -6,17 +6,18 @@
 //   - /resources/video-ad-editing-brief/ and /contact/
 //   - sitemap.xml, robots.txt and llms.txt
 // Run after editing any of those files:   node tools/build-seo.mjs
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { SERVICE_PAGES } from './data/services.mjs';
 import { MARKETS, HOME_CITY, overlapRows } from './data/markets.mjs';
 import { ARTICLES, SVGS } from './data/articles.mjs';
+import { REVIEWS } from './data/reviews.mjs';
 
 const SITE = 'https://nirajvisuals.in';           // change if the domain changes
 const GA_ID = 'G-PBWNPH0W3T';                     // Google Analytics id from the old site ('' turns analytics off)
 const HERO_ID = '_-4noehZq8I';                    // must match main.js
-const V = '31';                                    // keep equal to the styles.css?v= number in index.html
+const V = '32';                                    // keep equal to the styles.css?v= number in index.html
 const PHONE = '919693574910';
 const WA = `https://wa.me/${PHONE}?text=` + encodeURIComponent('Hi Niraj, I want to discuss video editing');
 const MAIL = 'nirajsharma.work@gmail.com';
@@ -35,12 +36,16 @@ const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const clip = (s, n = 155) => { s = String(s).replace(/\s+/g, ' ').trim(); if (s.length <= n) return s;
   const sent = s.slice(0, n + 1).match(/^.*[.!?](?=\s)/); if (sent && sent[0].length >= 90) return sent[0];
   return s.slice(0, n - 1).replace(/[\s,;:–-]+\S*$/, '') + '…'; };
-const pageTitle = t => { t = t.replace(/[.]$/, ''); const short = t.split(/:\s/)[0];
-  return [`${t} | Niraj Sharma`, t, `${short} | Niraj Sharma Video Editor`, `${short} | Niraj Sharma`, short].find(x => x.length <= 62) || clip(short, 60); };
+const pageTitle = t => { t = t.replace(/[.]$/, ''); const [short, ...rest] = t.split(/:\s/), what = rest.join(': ');   // "hook: what it is"; searchers type the second half
+  return [`${t} | Niraj Sharma`, t, what && `${what} | Niraj Sharma`, what, `${short} | Niraj Sharma`, short].find(x => x && x.length <= 62) || clip(what || short, 60); };
 const today = new Date().toISOString().slice(0, 10);
 const OG = SITE + '/assets/og.jpg';
+const oldMap = existsSync(root + 'sitemap.xml') ? Object.fromEntries([...readFileSync(root + 'sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map(m => [m[1].replace(SITE, ''), m[2]])) : {};
+const strip = h => (h.match(/<title>.*?<\/title>/)?.[0] || '') + h.replace(/^[\s\S]*?<body/, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/\s+/g, ' ');
+const lastmod = {};
+const stamp = (path, html) => { const f = root + path.slice(1) + 'index.html'; lastmod[path] = existsSync(f) && strip(readFileSync(f, 'utf8')) === strip(html) && oldMap[path] || today; };
 const pages = [];                                  // every generated address, for the sitemap
-const write = (path, html) => { mkdirSync(root + path.slice(1), { recursive: true }); writeFileSync(root + path.slice(1) + 'index.html', html); pages.push(path); };
+const write = (path, html) => { mkdirSync(root + path.slice(1), { recursive: true }); stamp(path, html); writeFileSync(root + path.slice(1) + 'index.html', html); pages.push(path); };
 
 // same order and numbering as the home page: short-form first (hero ad leading), then long-form
 const short = [PROJ.find(p => p.y === HERO_ID), ...PROJ.filter(p => !p.lf && p.y !== HERO_ID)].filter(Boolean);
@@ -67,6 +72,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 if(h.indexOf('wa.me/')>-1)gtag('event','contact_click',{method:'whatsapp'});else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{method:'email'});
 else if((h.indexOf('drive.google.com')>-1||h.indexOf('resume.pdf')>-1))gtag('event','resume_open');});</script>` : '';
 
+const GENERAL_FAQS = [
+  ['Can we work together remotely?', 'Yes. I work with international brands, creators and agencies. Share your location, preferred working hours and delivery schedule so we can confirm the overlap and scope.'],
+  ['How do you price a project?', 'Pricing depends on the footage, editing complexity, number of variations, turnaround and revision rounds. Send a brief and reference videos so I can quote the actual scope.'],
+  ['Can we start with a paid trial?', 'Yes. We can begin with one clearly scoped paid edit to check the creative fit and feedback process before discussing ongoing work.'],
+  ['How do delivery and revisions work?', 'We agree the first-cut deadline and included revision rounds before starting. Please share consolidated feedback; new concepts or extra versions can be scoped separately.'],
+  ['What do you need before editing starts?', 'Raw footage, the intended audience, product details, brand guidelines, references and a clear goal. For ads, include the offer, CTA and any approved claims. Existing creative results are useful if you can share them.'],
+  ['Do you offer monthly editing support?', 'Yes. We can agree a monthly scope based on the number of concepts, hook variations, video lengths and formats you need. Share your expected volume and budget for a tailored quote.'],
+  ['Are you open to remote editing roles?', 'I’m open to discussing suitable remote video editing opportunities. Please include the company, role description, salary range, time zone and expected hours. I currently work full-time at BeastLife, so start dates and availability need to be discussed.']
+];
+
 /* ---------- home page ---------- */
 const chips = a => a.map(c => `<span class="chip">${esc(c)}</span>`).join('');
 // the work deck on the home page: five categories, every project in exactly one
@@ -90,10 +105,13 @@ const put = (name, body) => { const re = new RegExp(`(<!--${name}-->)[\\s\\S]*?(
 put('deck', deckHtml); put('filters', filtersHtml);
 put('ld', `<script type="application/ld+json">${json(graph(person,
   { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Niraj Kumar Sharma — Video Editor', alternateName: 'nirajvisuals.in', inLanguage: 'en', publisher: { '@id': SITE + '/#person' } },
-  { '@type': 'ProfilePage', '@id': SITE + '/#profile', url: SITE + '/', name: 'Niraj Kumar Sharma | Video Editor for Meta Ads, UGC & D2C Brands', isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': SITE + '/#person' }, dateModified: today },
+  { '@type': 'ProfilePage', '@id': SITE + '/#profile', url: SITE + '/', name: 'Video Editor for Meta Ads, UGC & D2C Brands | Niraj Sharma', isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': SITE + '/#person' }, dateModified: today },
   { '@type': 'ItemList', name: 'Video editing portfolio', itemListElement: ALL.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + url(p), item: video(p) })) }))}</script>`);
 put('ga', GA);
-writeFileSync(root + 'index.html', home); pages.push('/');
+const quote = (x) => `<figure class="ew"><blockquote>“${esc(x.x)}”</blockquote><figcaption><img src="/assets/images/${x.i}" alt="" width="38" height="38" loading="lazy"><span><b>${esc(x.n)}</b><span class="mono">${esc(x.r)}</span></span></figcaption></figure>`;
+put('rev1', REVIEWS.filter(x => x.row === 1).map(quote).join('')); put('rev2', REVIEWS.filter(x => x.row === 2).map(quote).join(''));
+put('faq', GENERAL_FAQS.slice(0, 6).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}${q === 'How do you price a project?' ? ' See <a href="/resources/ugc-video-editor-cost/">what a UGC video editor costs in 2026</a>.' : ''}</p></details>`).join(''));
+stamp('/', home); writeFileSync(root + 'index.html', home); pages.push('/');
 
 /* ---------- shared page shell ---------- */
 const shell = ({ title, desc, path, image = OG, ld, body, back = ['/', 'HOME'], right = '', ogType = 'website' }) => `<!doctype html>
@@ -123,9 +141,8 @@ const shell = ({ title, desc, path, image = OG, ld, body, back = ['/', 'HOME'], 
 <link rel="apple-touch-icon" href="/assets/icon.jpg">
 <link rel="manifest" href="/site.webmanifest">
 <script>try{if(localStorage.getItem('ns-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Kalam:wght@700&family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${V}">
 <script type="application/ld+json">${json(ld)}</script>
 ${GA}
@@ -136,13 +153,18 @@ ${body}
 <footer class="case-foot mono"><span>© 2026 NIRAJ KUMAR SHARMA</span><nav><a href="/">Home</a><a href="/work/">Case studies</a><a href="/services/">Services</a><a href="/remote-video-editor/">Hire remotely</a><a href="/resources/">Guides</a><a href="/contact/">Contact</a></nav></footer>
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('.play-disc');if(!b)return;var ph=b.closest('.phone'),id=ph.getAttribute('data-y');
-ph.querySelector('.phone-v').innerHTML='<video src="/media/'+id+'.mp4" controls autoplay playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>';ph.classList.add('is-playing');});
+var box=ph.querySelector('.phone-v'),v=box.querySelector('video');if(!v){v=document.createElement('video');v.src='/media/'+id+'.mp4';v.playsInline=true;box.appendChild(v)}v.controls=true;ph.classList.add('is-playing');var pl=v.play();pl&&pl['catch'](function(){});if(window.gtag)gtag('event','video_play',{video:id});});
 </script>
 </body>
 </html>
 `;
 const wk = (p) => `<a class="wk${p.lf ? ' wk-wide' : ''}" href="${url(p)}"><img src="${esc(posterAbs(p))}" alt="" loading="lazy" width="480" height="360"><span class="mono wk-n">${pad(ALL.indexOf(p) + 1)} · ${esc(p.tags[0] || '')} · ${esc(p.d)}</span><b>${esc(p.t)}</b><span class="wk-p">${esc(p.purpose)}</span></a>`;
-const cta = (line = 'Want an edit like this?', label = 'WHATSAPP ME ↗') => `<div class="case-cta"><p class="hand">${esc(line)}</p><a class="btn btn-fill" href="${esc(WA)}" target="_blank" rel="noopener">${esc(label)}</a><a class="btn btn-outline" href="/contact/">SEND A BRIEF</a></div>`;
+const cta = (line = 'Want an edit like this?', label = 'WHATSAPP ME ↗', p = null) => { const wa = p ? `https://wa.me/${PHONE}?text=` + encodeURIComponent(`Hi Niraj, I saw your "${p.t.replace(/[.]$/, '')}" edit on your site and want something like it for my brand.`) : WA;
+  return `<div class="case-cta"><p class="hand">${esc(line)}</p><a class="btn btn-fill" href="${esc(wa)}" target="_blank" rel="noopener">${esc(label)}</a><a class="btn btn-outline" href="/contact/${p ? '?ref=' + p.slug : ''}"${p ? ' rel="nofollow"' : ''}>SEND A BRIEF</a></div>`; };
+// every case study points to the matching service, and to three edits of the same kind
+const SERVICE_OF = { ads: ['meta-ads-video-editing', 'Meta ads video editing'], ugc: ['ugc-video-editing', 'UGC video editing'], ai: ['ai-ugc-ads', 'AI UGC ads'], brand: ['meta-ads-video-editing', 'Meta ads video editing'], films: ['meta-ads-video-editing', 'Meta ads video editing'], creator: ['reels-shorts-editing', 'Reels and Shorts editing'], long: ['youtube-podcast-editing', 'YouTube and podcast editing'] };
+const more = p => { const d = DECK.find(x => x[3].includes(p.y)), [slug, name] = SERVICE_OF[d[0]], at = d[3].indexOf(p.y), sib = [1, 2, 3].map(k => d[3][(at + k) % d[3].length]).filter((y, i, a) => y !== p.y && a.indexOf(y) === i);
+  return `<section class="case-more"><h2 class="hand case-h">more like this</h2><p>This is part of my <a href="/services/${slug}/">${esc(name)}</a> work. See also ${sib.map(y => `<a href="${url(byY(y))}">${esc(short_t(byY(y).t))}</a>`).join(', ')}.</p></section>`; };
 const faqHtml = (faqs, title = 'Common questions') => `<section class="doc-sec doc-faq"><h2>${esc(title)}</h2>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
 const crumbs = (items) => `<nav class="crumbs mono" aria-label="Breadcrumb">${items.map(([n, p], i) => i < items.length - 1 ? `<a href="${p}">${esc(n)}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(n)}</span>`).join('')}</nav>`;
 const docHead = ({ trail, eyebrow, h1, intro, actions = '' }) => `${crumbs(trail)}<header class="doc-head"><p class="mono doc-eyebrow">${esc(eyebrow)}</p><h1 class="case-title">${esc(h1)}<span class="dot">.</span></h1><p class="case-lead">${esc(intro)}</p>${actions ? `<div class="doc-actions">${actions}</div>` : ''}</header>`;
@@ -170,7 +192,8 @@ ALL.forEach((p, i) => {
       <div>${s.edit ? `<h2 class="hand case-h">edit decisions</h2>${list(s.edit, 'ul', 'case-edit')}` : ''}${s.why ? `<h2 class="hand case-h">why it works</h2><p>${esc(s.why)}</p>` : ''}</div>
     </div>
     <p class="chips case-chips">${chips(p.tags)}</p>
-    ${cta()}
+    ${cta('Want an edit like this?', 'WHATSAPP ME ↗', p)}
+    ${more(p)}
     <nav class="case-nav" aria-label="More case studies">
       <a href="${url(prev)}"><span class="mono">← Previous</span><b>${esc(prev.t)}</b></a>
       <a href="${url(next)}"><span class="mono">Next →</span><b>${esc(next.t)}</b></a>
@@ -178,7 +201,7 @@ ALL.forEach((p, i) => {
   </article>
   <aside class="case-right">
     <span class="sticker sticker-coral case-sticker" style="--r:8deg">FINAL CUT</span>
-    <div class="phone${p.lf ? ' wide' : ''}" data-y="${esc(p.y)}"><img src="${esc(posterAbs(p))}" alt="Frame from ${esc(p.t)}" width="480" height="360"><div class="phone-v"></div><button class="play-disc" aria-label="Play the final cut">▶</button></div>
+    <div class="phone${p.lf ? ' wide' : ''}" data-y="${esc(p.y)}"><img src="${esc(posterAbs(p))}" alt="Frame from ${esc(p.t)}" width="480" height="360"><div class="phone-v has-video"><video src="${mp4(p)}" poster="${esc(posterAbs(p))}" preload="none" playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" title="${esc(p.t)}"></video></div><button class="play-disc" aria-label="Play the final cut">▶</button></div>
   </aside>
 </main>`;
   write(url(p), shell({ title: pageTitle(p.t), desc: p.sum, path: url(p), image: SITE + posterAbs(p), ogType: 'video.other', back: ['/work/', 'ALL CASE STUDIES'], right: `CASE ${pad(i + 1)} / ${pad(ALL.length)}`, body,
@@ -199,25 +222,19 @@ write('/work/', shell({ title: 'Video Editing Case Studies | Niraj Kumar Sharma'
     { '@type': 'ItemList', itemListElement: ALL.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + url(p), name: p.t })) }, crumbsLd([['Home', '/'], ['Case studies', '/work/']])) }));
 
 /* ---------- /services/ ---------- */
-const GENERAL_FAQS = [
-  ['Can we work together remotely?', 'Yes. I work with international brands, creators and agencies. Share your location, preferred working hours and delivery schedule so we can confirm the overlap and scope.'],
-  ['How do you price a project?', 'Pricing depends on the footage, editing complexity, number of variations, turnaround and revision rounds. Send a brief and reference videos so I can quote the actual scope.'],
-  ['Can we start with a paid trial?', 'Yes. We can begin with one clearly scoped paid edit to check the creative fit and feedback process before discussing ongoing work.'],
-  ['How do delivery and revisions work?', 'We agree the first-cut deadline and included revision rounds before starting. Please share consolidated feedback; new concepts or extra versions can be scoped separately.'],
-  ['What do you need before editing starts?', 'Raw footage, the intended audience, product details, brand guidelines, references and a clear goal. For ads, include the offer, CTA and any approved claims. Existing creative results are useful if you can share them.'],
-  ['Do you offer monthly editing support?', 'Yes. We can agree a monthly scope based on the number of concepts, hook variations, video lengths and formats you need. Share your expected volume and budget for a tailored quote.'],
-  ['Are you open to remote editing roles?', 'I’m open to discussing suitable remote video editing opportunities. Please include the company, role description, salary range, time zone and expected hours. I currently work full-time at BeastLife, so start dates and availability need to be discussed.']
-];
 const PANELS = [
-  { n: '01', who: 'For D2C brands & e-commerce teams', t: 'D2C & Meta ads', d: 'A strong opening. A clear product story. A reason to act. I turn your footage into ads built around the message that matters.', tags: ['Product demos', 'Direct response', 'Meta ads'], href: '/services/meta-ads-video-editing/', link: 'Explore ad editing', y: '_-4noehZq8I' },
-  { n: '02', who: 'For brands & performance agencies', t: 'UGC. More possibilities', d: 'One batch of creator footage can tell more than one story. Let’s find the hooks, change the pace and make different angles worth testing.', tags: ['Creator-led edits', 'Hook variations', 'Captions & CTAs'], href: '/services/ugc-video-editing/', link: 'Explore UGC editing', y: '3CpnoEG3v5w' },
-  { n: '03', who: 'For ongoing brand & agency partnerships', t: 'Your ongoing editor', d: 'Keep the ideas moving with a monthly editing plan. We agree the scope, organise the footage and feedback, then build the next batch together.', tags: ['Monthly batches', 'Creative variations', 'Ongoing support'], href: '/contact/', link: 'Plan your next batch', y: 'qJqqkw1suTk' }
-];
-const svcDesc = 'Explore Meta ad editing, UGC creative variations and monthly editing support for D2C brands and agencies. Share your brief for a scoped quote.';
+  { who: 'For D2C brands & e-commerce teams', t: 'D2C & Meta ads', d: 'A strong opening. A clear product story. A reason to act. I turn your footage into ads built around the message that matters.', tags: ['Product demos', 'Direct response', 'Meta ads'], href: '/services/meta-ads-video-editing/', link: 'Explore ad editing', y: '_-4noehZq8I' },
+  { who: 'For brands & performance agencies', t: 'UGC. More possibilities', d: 'One batch of creator footage can tell more than one story. Let’s find the hooks, change the pace and make different angles worth testing.', tags: ['Creator-led edits', 'Hook variations', 'Captions & CTAs'], href: '/services/ugc-video-editing/', link: 'Explore UGC editing', y: 'PzYT1kpQOms' },
+  { who: 'For brands without a shoot', t: 'AI UGC & AI influencers', d: 'No creator, no location, no camera. I generate the person and the scenes, then edit them into ads that feel native to the feed.', tags: ['AI creators', 'AI product scenes', 'Offer ads'], href: '/services/ai-ugc-ads/', link: 'Explore AI UGC', y: 'ai-09' },
+  { who: 'For creators & social teams', t: 'Reels & Shorts', d: 'Explainers, finance, education, books and lifestyle: vertical videos with a hook, a payoff and captions that work on mute.', tags: ['Reels', 'Shorts', 'Hindi & English'], href: '/services/reels-shorts-editing/', link: 'Explore short-form', y: '6DgyP7P9r6Y' },
+  { who: 'For podcasts & channels', t: 'YouTube & podcasts', d: 'Long conversations made easy to follow: cold-open hooks, multicam switching, title sequences and reaction cutaways.', tags: ['Podcasts', 'Vlogs', 'Multicam'], href: '/services/youtube-podcast-editing/', link: 'Explore long-form', y: 'HTPKNvnLcF8' },
+  { who: 'For ongoing brand & agency partnerships', t: 'Your ongoing editor', d: 'Keep the ideas moving with a monthly editing plan. We agree the scope, organise the footage and feedback, then build the next batch together.', tags: ['Monthly batches', 'Creative variations', 'Ongoing support'], href: '/contact/', link: 'Plan your next batch', y: 'bl-bali-protein' }
+].map((s, i) => ({ ...s, n: pad(i + 1) }));
+const svcDesc = 'Video editing services for brands, agencies and creators: Meta ads, UGC, AI UGC, Reels and Shorts, YouTube podcasts and monthly support. Send a brief.';
 write('/services/', shell({ title: 'D2C, Meta Ads & UGC Video Editing Services | Niraj Sharma', desc: svcDesc, path: '/services/', right: 'SERVICES',
   body: `<main class="doc">${docHead({ trail: [['Home', '/'], ['Services', '/services/']], eyebrow: 'What I bring', h1: 'Good footage. Great possibilities', intro: 'One edit or a whole creative pipeline. Let’s give your story the attention it deserves.', actions: btn('/contact/', 'SEND A BRIEF') + btn('/work/', 'SEE THE WORK', 'btn-outline') })}
-  <div class="svc-panels">${PANELS.map(s => `<a class="svc-panel" href="${s.href}"><span class="mono svc-n">${s.n} · ${esc(s.who)}</span><img src="/assets/images/work-${s.y}.jpg" alt="" loading="lazy" width="480" height="360"><h2>${esc(s.t)}.</h2><p>${esc(s.d)}</p><span class="chips">${chips(s.tags)}</span><span class="mono svc-link">${esc(s.link)} →</span></a>`).join('')}</div>
-  <p class="doc-note">Also in my timeline: creator reels, YouTube podcasts and vlogs. New to briefing an editor? Start with the <a href="/resources/video-ad-editing-brief/">video ad editing brief checklist</a>, or see how I work with teams <a href="/remote-video-editor/">in other countries</a>.</p>
+  <div class="svc-panels">${PANELS.map(s => `<a class="svc-panel" href="${s.href}"><span class="mono svc-n">${s.n} · ${esc(s.who)}</span><img src="/assets/images/hi/${s.y}.jpg" alt="" loading="lazy" width="480" height="360"><h2>${esc(s.t)}.</h2><p>${esc(s.d)}</p><span class="chips">${chips(s.tags)}</span><span class="mono svc-link">${esc(s.link)} →</span></a>`).join('')}</div>
+  <p class="doc-note">New to briefing an editor? Start with the <a href="/resources/video-ad-editing-brief/">video ad editing brief checklist</a>, or see how I work with teams <a href="/remote-video-editor/">in other countries</a>.</p>
   ${faqHtml(GENERAL_FAQS)}
   ${cta('Have footage ready?')}
 </main>`,
@@ -229,9 +246,10 @@ SERVICE_PAGES.forEach(sv => {
   const other = SERVICE_PAGES.find(x => x.slug === sv.relatedSlug);
   write(path, shell({ title: sv.title, desc: sv.description, path, back: ['/services/', 'ALL SERVICES'], right: 'SERVICE',
     body: `<main class="doc">${docHead({ trail: [['Home', '/'], ['Services', '/services/'], [sv.name, path]], eyebrow: sv.eyebrow, h1: sv.name, intro: sv.intro, actions: btn('/contact/', 'DISCUSS YOUR PROJECT') + btn('/work/', 'SEE SELECTED WORK', 'btn-outline') })}
+  ${ex.length ? `<section class="doc-sec"><h2>${esc(sv.examplesTitle || 'Related portfolio examples')}</h2><div class="wk-grid">${ex.map(wk).join('')}</div></section>` : ''}
   <div class="doc-grid">${sv.sections.map(sec => `<section class="doc-sec"><h2>${esc(sec.title)}</h2>${(sec.paragraphs || []).map(x => `<p>${esc(x)}</p>`).join('')}${sec.items ? `<ul class="case-edit">${sec.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>
-  ${ex.length ? `<section class="doc-sec"><h2>Related portfolio examples</h2><div class="wk-grid">${ex.map(wk).join('')}</div></section>` : ''}
   <aside class="doc-callout"><h2>Start with a clear brief</h2><p>Use the <a href="/resources/video-ad-editing-brief/">video ad editing brief checklist</a> to gather the assets and decisions needed for a useful first conversation.</p></aside>
+  <section class="doc-sec"><h2>What people I’ve edited for say</h2><div class="svc-quotes">${REVIEWS.map(quote).join('')}</div></section>
   ${faqHtml(faqs)}
   ${other ? `<p class="doc-note"><a href="/services/${other.slug}/">${esc(sv.relatedLabel)} →</a></p>` : ''}
   ${cta('Ready to share your brief?')}
@@ -402,7 +420,7 @@ f.addEventListener('click',function(e){var b=e.target.closest('button[data-via]'
 f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);txt='Hi Niraj,\\n\\nName: '+d.get('name')+'\\nCompany: '+(d.get('company')||'-')+'\\nI need: '+d.get('type')+'\\nBudget: '+(d.get('budget')||'to discuss')+'\\n\\n'+d.get('msg');
 subj='Video editing brief — '+(d.get('company')||d.get('name'));
 if(window.gtag)gtag('event','brief_form_submit',{method:via});
-if(via==='wa'){window.open('https://wa.me/${PHONE}?text='+encodeURIComponent(txt),'_blank','noopener')||(location.href='https://wa.me/${PHONE}?text='+encodeURIComponent(txt));return}
+if(via==='wa'){var wu='https://wa.me/${PHONE}?text='+encodeURIComponent(txt),w=window.open(wu,'_blank');if(w)w.opener=null;else location.href=wu;return}
 document.getElementById('briefGmail').href='https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(txt);
 document.getElementById('briefSent').hidden=false;location.href='mailto:${MAIL}?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(txt)});
 document.getElementById('briefGmail').addEventListener('click',function(){if(window.gtag)gtag('event','brief_fallback',{method:'gmail'})});
@@ -417,7 +435,9 @@ writeFileSync(root + '404.html', shell({ title: 'Page not found | Niraj Kumar Sh
   .replace(/<link rel="canonical"[^>]*>\n/, '').replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow">'));
 
 /* ---------- sitemap, robots, llms ---------- */
-writeFileSync(root + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(l => `  <url><loc>${SITE}${l}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+const vOf = l => ALL.find(p => url(p) === l);
+const videoTag = p => p ? `<video:video><video:thumbnail_loc>${yt(p)}</video:thumbnail_loc><video:title>${esc(p.t)}</video:title><video:description>${esc(clip(p.sum, 1000))}</video:description><video:content_loc>${SITE + mp4(p)}</video:content_loc>${p.sec ? `<video:duration>${p.sec}</video:duration>` : ''}</video:video>` : '';
+writeFileSync(root + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${pages.map(l => `  <url><loc>${SITE}${l}</loc><lastmod>${lastmod[l] || today}</lastmod>${videoTag(vOf(l))}</url>`).join('\n')}\n</urlset>\n`);
 // search engines and AI assistants (ChatGPT, Claude, Perplexity, Gemini, Copilot, Grok, Apple) are all welcome
 const BOTS = ['Googlebot', 'Google-Extended', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'DuckDuckBot', 'YandexBot', 'meta-externalagent', 'Amazonbot', 'CCBot'];
 writeFileSync(root + 'robots.txt', `# Everyone may crawl this site, including AI search assistants.\nUser-agent: *\nAllow: /\nDisallow: /tools/\n\n${BOTS.map(b => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /tools/\n\nSitemap: ${SITE}/sitemap.xml\n`);
