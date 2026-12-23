@@ -17,7 +17,7 @@ import { REVIEWS } from './data/reviews.mjs';
 const SITE = 'https://nirajvisuals.in';           // change if the domain changes
 const GA_ID = 'G-PBWNPH0W3T';                     // Google Analytics id from the old site ('' turns analytics off)
 const HERO_ID = 'PzYT1kpQOms';                    // must match main.js
-const V = '32';                                    // keep equal to the styles.css?v= number in index.html
+const V = '33';                                    // keep equal to the styles.css?v= number in index.html
 const PHONE = '919693574910';
 const WA = `https://wa.me/${PHONE}?text=` + encodeURIComponent('Hi Niraj, I want to discuss video editing');
 const MAIL = 'nirajsharma.work@gmail.com';
@@ -67,7 +67,8 @@ const crumbsLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items
 const faqLd = (faqs) => ({ '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const graph = (...nodes) => ({ '@context': 'https://schema.org', '@graph': nodes });
 const GA = GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');
+<script>(function(){try{var m=/[?&]me=([01])/.exec(location.search);if(m)localStorage.setItem('ns-me',m[1]);if(localStorage.getItem('ns-me')==='1')window['ga-disable-${GA_ID}']=true}catch(e){}if(location.hostname!=='nirajvisuals.in')window['ga-disable-${GA_ID}']=true})();
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
 if(h.indexOf('wa.me/')>-1)gtag('event','contact_click',{method:'whatsapp'});else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{method:'email'});
 else if((h.indexOf('drive.google.com')>-1||h.indexOf('resume.pdf')>-1))gtag('event','resume_open');});</script>` : '';
@@ -81,6 +82,14 @@ const GENERAL_FAQS = [
   ['Do you offer monthly editing support?', 'Yes. We can agree a monthly scope based on the number of concepts, hook variations, video lengths and formats you need. Share your expected volume and budget for a tailored quote.'],
   ['Are you open to remote editing roles?', 'I’m open to discussing suitable remote video editing opportunities. Please include the company, role description, salary range, time zone and expected hours. I currently work full-time at BeastLife, so start dates and availability need to be discussed.']
 ];
+
+// Ways to start. Fill in `from` (e.g. '₹5,000 / $60') to show a price; empty shows none.
+const PACKS = [
+  { need: 'trial', t: 'Paid trial edit', d: 'One clearly scoped edit, so you can check the creative fit and how feedback works before anything bigger.', from: '', go: 'Start with a trial' },
+  { need: 'ads', t: 'Ad batch', d: 'One set of footage cut into several ads: different hooks, lengths and formats to test on Meta.', from: '', go: 'Plan an ad batch' },
+  { need: 'monthly', t: 'Monthly editing', d: 'An agreed number of concepts and variations each month, for brands and agencies that always need fresh creative.', from: '', go: 'Discuss a monthly plan' }
+];
+const packsHtml = () => `<div class="packs">${PACKS.map(k => `<a class="pack" href="/contact/?need=${k.need}" rel="nofollow"><b>${esc(k.t)}</b>${k.from ? `<span class="pack-from">From ${esc(k.from)}</span>` : ''}<span>${esc(k.d)}</span><span class="mono pack-go">${esc(k.go)} →</span></a>`).join('')}</div>`;
 
 /* ---------- home page ---------- */
 const chips = a => a.map(c => `<span class="chip">${esc(c)}</span>`).join('');
@@ -111,10 +120,11 @@ put('ga', GA);
 const quote = (x) => `<figure class="ew"><blockquote>“${esc(x.x)}”</blockquote><figcaption><img src="/assets/images/${x.i}" alt="" width="38" height="38" loading="lazy"><span><b>${esc(x.n)}</b><span class="mono">${esc(x.r)}</span></span></figcaption></figure>`;
 put('rev1', REVIEWS.filter(x => x.row === 1).map(quote).join('')); put('rev2', REVIEWS.filter(x => x.row === 2).map(quote).join(''));
 put('faq', GENERAL_FAQS.slice(0, 6).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}${q === 'How do you price a project?' ? ' See <a href="/resources/ugc-video-editor-cost/">what a UGC video editor costs in 2026</a>.' : ''}</p></details>`).join(''));
+put('packs', packsHtml());
 stamp('/', home); writeFileSync(root + 'index.html', home); pages.push('/');
 
 /* ---------- shared page shell ---------- */
-const shell = ({ title, desc, path, image = OG, ld, body, back = ['/', 'HOME'], right = '', ogType = 'website' }) => `<!doctype html>
+const shell = ({ title, desc, path, image = OG, ld, body, back = ['/', 'HOME'], right = '', ogType = 'website', quoteTo = '/contact/' }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -150,8 +160,10 @@ ${GA}
 <body class="paper case-page">
 <header class="case-bar mono"><a class="case-home" href="/" aria-label="Niraj Sharma — home">NS.</a><a class="case-back" href="${back[0]}">← ${esc(back[1])}</a><span class="case-n">${esc(right)}</span></header>
 ${body}
+${quoteTo ? `<a class="fab" href="${quoteTo}"${quoteTo.includes('?') ? ' rel="nofollow"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.6c.2 3.2 3.2 6.2 6.4 6.4"/></svg><span>Get a quote</span></a>` : ''}
 <footer class="case-foot mono"><span>© 2026 NIRAJ KUMAR SHARMA</span><nav><a href="/">Home</a><a href="/work/">Case studies</a><a href="/services/">Services</a><a href="/remote-video-editor/">Hire remotely</a><a href="/resources/">Guides</a><a href="/contact/">Contact</a></nav></footer>
 <script>
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/contact/"]');if(a&&window.gtag)gtag('event','hire_click',{where:a.classList.contains('fab')?'floating_button':a.classList.contains('pack')?'package':a.closest('.case-cta')?'cta_box':a.closest('.case-foot')?'footer':'page'})});
 document.addEventListener('click',function(e){var b=e.target.closest('.play-disc');if(!b)return;var ph=b.closest('.phone'),id=ph.getAttribute('data-y');
 var box=ph.querySelector('.phone-v'),v=box.querySelector('video');if(!v){v=document.createElement('video');v.src='/media/'+id+'.mp4';v.playsInline=true;box.appendChild(v)}v.controls=true;ph.classList.add('is-playing');var pl=v.play();pl&&pl['catch'](function(){});if(window.gtag)gtag('event','video_play',{video:id});});
 </script>
@@ -204,7 +216,7 @@ ALL.forEach((p, i) => {
     <div class="phone${p.lf ? ' wide' : ''}" data-y="${esc(p.y)}"><img src="${esc(posterAbs(p))}" alt="Frame from ${esc(p.t)}" width="480" height="360"><div class="phone-v has-video"><video src="${mp4(p)}" poster="${esc(posterAbs(p))}" preload="none" playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" title="${esc(p.t)}"></video></div><button class="play-disc" aria-label="Play the final cut">▶</button></div>
   </aside>
 </main>`;
-  write(url(p), shell({ title: pageTitle(p.t), desc: p.sum, path: url(p), image: SITE + posterAbs(p), ogType: 'video.other', back: ['/work/', 'ALL CASE STUDIES'], right: `CASE ${pad(i + 1)} / ${pad(ALL.length)}`, body,
+  write(url(p), shell({ title: pageTitle(p.t), desc: p.sum, path: url(p), image: SITE + posterAbs(p), ogType: 'video.other', quoteTo: '/contact/?ref=' + p.slug, back: ['/work/', 'ALL CASE STUDIES'], right: `CASE ${pad(i + 1)} / ${pad(ALL.length)}`, body,
     ld: graph({ '@type': 'WebPage', '@id': SITE + url(p) + '#webpage', url: SITE + url(p), name: p.t, description: p.sum, author: { '@id': SITE + '/#person' }, primaryImageOfPage: yt(p) }, person, video(p), crumbsLd([['Home', '/'], ['Case studies', '/work/'], [p.t, url(p)]])) }));
 });
 const listDesc = 'Case studies of video edits by Niraj Kumar Sharma: UGC ads, Meta ad creatives, D2C product videos, creator reels and YouTube podcasts, each with the brief, hook, script beats and edit decisions.';
@@ -213,10 +225,12 @@ write('/work/', shell({ title: 'Video Editing Case Studies | Niraj Kumar Sharma'
   <p class="hand case-kicker">How I cut</p>
   <h1 class="case-title">Case studies<span class="dot">.</span></h1>
   <p class="case-lead">${esc(`${ALL.length} edits, each with the brief, the hook, the script beats and the edit decisions behind it.`)}</p>
+  <div class="wk-pitch"><p>Need edits like these for your brand? I cut Meta ads, UGC and reels for D2C brands and agencies, remotely and worldwide. My Meta ads average <b>1.8–2.2x ROAS</b>, and you can start with one paid trial edit.</p><div class="doc-actions">${btn('/contact/', 'GET A QUOTE')}<a class="btn btn-outline" href="${esc(WA)}" target="_blank" rel="noopener">WHATSAPP ME ↗</a></div></div>
   <h2 class="hand case-h">Meta ads, UGC &amp; reels</h2>
-  <div class="wk-grid">${short.map(wk).join('')}</div>
+  <div class="wk-grid">${short.slice(0, 8).map(wk).join('')}<div class="wk-cta">${cta('Seen something you like?')}</div>${short.slice(8).map(wk).join('')}</div>
   <h2 class="hand case-h">YouTube &amp; long-form</h2>
   <div class="wk-grid wk-grid-wide">${ALL.slice(short.length).map(wk).join('')}</div>
+  ${cta('Want one for your brand?')}
 </main>`,
   ld: graph({ '@type': 'CollectionPage', url: SITE + '/work/', name: 'Video editing case studies', description: listDesc, author: { '@id': SITE + '/#person' } }, person,
     { '@type': 'ItemList', itemListElement: ALL.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + url(p), name: p.t })) }, crumbsLd([['Home', '/'], ['Case studies', '/work/']])) }));
@@ -234,6 +248,7 @@ const svcDesc = 'Video editing services for brands, agencies and creators: Meta 
 write('/services/', shell({ title: 'D2C, Meta Ads & UGC Video Editing Services | Niraj Sharma', desc: svcDesc, path: '/services/', right: 'SERVICES',
   body: `<main class="doc">${docHead({ trail: [['Home', '/'], ['Services', '/services/']], eyebrow: 'What I bring', h1: 'Good footage. Great possibilities', intro: 'One edit or a whole creative pipeline. Let’s give your story the attention it deserves.', actions: btn('/contact/', 'SEND A BRIEF') + btn('/work/', 'SEE THE WORK', 'btn-outline') })}
   <div class="svc-panels">${PANELS.map(s => `<a class="svc-panel" href="${s.href}"><span class="mono svc-n">${s.n} · ${esc(s.who)}</span><img src="/assets/images/hi/${s.y}.jpg" alt="" loading="lazy" width="480" height="360"><h2>${esc(s.t)}.</h2><p>${esc(s.d)}</p><span class="chips">${chips(s.tags)}</span><span class="mono svc-link">${esc(s.link)} →</span></a>`).join('')}</div>
+  <section class="doc-sec"><h2>Ways to start</h2>${packsHtml()}</section>
   <p class="doc-note">New to briefing an editor? Start with the <a href="/resources/video-ad-editing-brief/">video ad editing brief checklist</a>, or see how I work with teams <a href="/remote-video-editor/">in other countries</a>.</p>
   ${faqHtml(GENERAL_FAQS)}
   ${cta('Have footage ready?')}
@@ -399,13 +414,13 @@ write('/resources/', shell({ title: 'Video Ad Editing Guides for Brands | Niraj 
 
 /* ---------- /contact/ ---------- */
 const cDesc = 'Contact Niraj Kumar Sharma about D2C ads, UGC editing, monthly retainers or remote roles. Share your scope, budget and timeline to start a conversation.';
-write('/contact/', shell({ title: 'Hire Niraj Kumar Sharma | Video Editor for D2C Brands', desc: cDesc, path: '/contact/', right: 'CONTACT',
+write('/contact/', shell({ title: 'Hire Niraj Kumar Sharma | Video Editor for D2C Brands', desc: cDesc, path: '/contact/', right: 'CONTACT', quoteTo: '',
   body: `<main class="doc">${docHead({ trail: [['Home', '/'], ['Contact', '/contact/']], eyebrow: 'Available for freelance · remote worldwide', h1: 'Let’s cut something', intro: 'Two fields are enough: your name and what you need. Press WhatsApp or email and the message is written for you, ready to send. Paid trial edits are welcome.' })}
   <ul class="brief-proof"><li>700+ videos edited</li><li>200+ reels at BeastLife</li><li>Meta, UGC &amp; AI ads</li><li>English &amp; Hindi</li></ul>
   <form class="brief-form" id="briefForm">
     <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
     <label>Brand or company <span class="opt">(optional)</span><input name="company" autocomplete="organization" maxlength="100"></label>
-    <label>What do you need?<select name="type"><option>Meta ad edits</option><option>UGC edits</option><option>AI UGC / AI influencer ads</option><option>Monthly editing support</option><option>YouTube / podcast edit</option><option>A remote role</option><option>Something else</option></select></label>
+    <label>What do you need?<select name="type"><option>Meta ad edits</option><option>One paid trial edit</option><option>UGC edits</option><option>AI UGC / AI influencer ads</option><option>Monthly editing support</option><option>YouTube / podcast edit</option><option>A remote role</option><option>Something else</option></select></label>
     <label>Budget or range <span class="opt">(optional)</span><input name="budget" maxlength="60" placeholder="e.g. ₹15,000 or $300"></label>
     <label class="wide">The brief<textarea name="msg" rows="5" required maxlength="2000" placeholder="Product, number of videos, deadline, link to footage or a reference ad. A line or two is fine."></textarea></label>
     <div class="wide form-btns"><button class="btn btn-fill" type="submit" data-via="wa">SEND ON WHATSAPP ↗</button><button class="btn btn-outline" type="submit" data-via="mail">SEND BY EMAIL ↗</button></div>
@@ -414,7 +429,8 @@ write('/contact/', shell({ title: 'Hire Niraj Kumar Sharma | Video Editor for D2
   <ul class="contact-list mono"><li><a href="${esc(WA)}" target="_blank" rel="noopener">WhatsApp +91 96935 74910</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li><li><a href="https://www.linkedin.com/in/nirajsharmaeditor" target="_blank" rel="noopener">linkedin.com/in/nirajsharmaeditor</a></li><li><a href="https://www.instagram.com/nirajvisuals.in_/" target="_blank" rel="noopener">@nirajvisuals.in_</a></li></ul>
   ${faqHtml(GENERAL_FAQS.slice(1, 5), 'Before you write')}
   <script>(function(){var f=document.getElementById('briefForm'),via='wa',txt='',subj='';
-var ref=new URLSearchParams(location.search).get('ref'),m=f.elements.msg;
+var q=new URLSearchParams(location.search),ref=q.get('ref'),m=f.elements.msg,need={trial:'One paid trial edit',ads:'Meta ad edits',monthly:'Monthly editing support'}[q.get('need')];
+if(need)f.elements.type.value=need;
 if(ref&&/^[a-z0-9-]{3,120}$/.test(ref)&&!m.value)m.value='I liked this edit on your site: https://nirajvisuals.in/work/'+ref+'/\\n\\nI need something similar for: ';
 f.addEventListener('click',function(e){var b=e.target.closest('button[data-via]');if(b)via=b.getAttribute('data-via')});
 f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);txt='Hi Niraj,\\n\\nName: '+d.get('name')+'\\nCompany: '+(d.get('company')||'-')+'\\nI need: '+d.get('type')+'\\nBudget: '+(d.get('budget')||'to discuss')+'\\n\\n'+d.get('msg');
@@ -429,7 +445,7 @@ document.getElementById('briefCopy').addEventListener('click',function(){var b=t
   ld: graph({ '@type': 'ContactPage', url: SITE + '/contact/', name: 'Contact Niraj Kumar Sharma', description: cDesc, mainEntity: { '@id': SITE + '/#person' } }, person, crumbsLd([['Home', '/'], ['Contact', '/contact/']])) }));
 
 /* ---------- 404 (not in the sitemap, not indexed) ---------- */
-writeFileSync(root + '404.html', shell({ title: 'Page not found | Niraj Kumar Sharma', desc: 'This page does not exist. See the video editing portfolio, case studies and services of Niraj Kumar Sharma.', path: '/404', right: '404',
+writeFileSync(root + '404.html', shell({ title: 'Page not found | Niraj Kumar Sharma', desc: 'This page does not exist. See the video editing portfolio, case studies and services of Niraj Kumar Sharma.', path: '/404', right: '404', quoteTo: '',
   body: `<main class="doc">${docHead({ trail: [['Home', '/'], ['Not found', '/404']], eyebrow: 'Error 404 · cut from the timeline', h1: 'This page didn’t make the final cut', intro: 'The link may be old or mistyped. The work is still here.', actions: btn('/', 'BACK TO THE REEL') + btn('/work/', 'SEE CASE STUDIES', 'btn-outline') + btn('/contact/', 'CONTACT', 'btn-outline') })}</main>`,
   ld: graph({ '@type': 'WebPage', name: 'Page not found', url: SITE + '/404' }) })
   .replace(/<link rel="canonical"[^>]*>\n/, '').replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow">'));

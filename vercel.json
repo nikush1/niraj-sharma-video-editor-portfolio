@@ -34,6 +34,16 @@
       "permanent": true
     },
     {
+      "source": "/work/protein-ice-cream-taste-test-ad/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/work/arq8-nano-creatine-gummies-ugc-ad/",
+      "destination": "/work/creatine-gummies-ugc-ad/",
+      "permanent": true
+    },
+    {
       "source": "/resume/",
       "destination": "/assets/niraj-kumar-sharma-resume.pdf?v=4",
       "permanent": false

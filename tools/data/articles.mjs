@@ -138,7 +138,7 @@ export const ARTICLES = [
 
   {
     slug: 'meta-ad-video-specs',
-    title: 'Meta Ad Video Specs 2026: Sizes, Lengths & Safe Zones',
+    title: 'Meta Ads Video Size 2026: Ratios, Specs & Safe Zones',
     h1: 'Meta ad video specs for 2026: sizes, lengths and safe zones',
     eyebrow: 'Technical guide · Facebook & Instagram ads',
     description: 'Meta ad video specs for 2026 in one place: aspect ratios and sizes per placement, file limits, recommended lengths, the unified 9:16 safe zone and export settings.',

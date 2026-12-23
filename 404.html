@@ -28,10 +28,11 @@
 <script>try{if(localStorage.getItem('ns-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=32">
+<link rel="stylesheet" href="/styles.css?v=33">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Page not found","url":"https://nirajvisuals.in/404"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PBWNPH0W3T"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PBWNPH0W3T');
+<script>(function(){try{var m=/[?&]me=([01])/.exec(location.search);if(m)localStorage.setItem('ns-me',m[1]);if(localStorage.getItem('ns-me')==='1')window['ga-disable-G-PBWNPH0W3T']=true}catch(e){}if(location.hostname!=='nirajvisuals.in')window['ga-disable-G-PBWNPH0W3T']=true})();
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PBWNPH0W3T');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
 if(h.indexOf('wa.me/')>-1)gtag('event','contact_click',{method:'whatsapp'});else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{method:'email'});
 else if((h.indexOf('drive.google.com')>-1||h.indexOf('resume.pdf')>-1))gtag('event','resume_open');});</script>
@@ -39,8 +40,10 @@ else if((h.indexOf('drive.google.com')>-1||h.indexOf('resume.pdf')>-1))gtag('eve
 <body class="paper case-page">
 <header class="case-bar mono"><a class="case-home" href="/" aria-label="Niraj Sharma — home">NS.</a><a class="case-back" href="/">← HOME</a><span class="case-n">404</span></header>
 <main class="doc"><nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Not found</span></nav><header class="doc-head"><p class="mono doc-eyebrow">Error 404 · cut from the timeline</p><h1 class="case-title">This page didn’t make the final cut<span class="dot">.</span></h1><p class="case-lead">The link may be old or mistyped. The work is still here.</p><div class="doc-actions"><a class="btn btn-fill" href="/">BACK TO THE REEL</a><a class="btn btn-outline" href="/work/">SEE CASE STUDIES</a><a class="btn btn-outline" href="/contact/">CONTACT</a></div></header></main>
+
 <footer class="case-foot mono"><span>© 2026 NIRAJ KUMAR SHARMA</span><nav><a href="/">Home</a><a href="/work/">Case studies</a><a href="/services/">Services</a><a href="/remote-video-editor/">Hire remotely</a><a href="/resources/">Guides</a><a href="/contact/">Contact</a></nav></footer>
 <script>
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/contact/"]');if(a&&window.gtag)gtag('event','hire_click',{where:a.classList.contains('fab')?'floating_button':a.classList.contains('pack')?'package':a.closest('.case-cta')?'cta_box':a.closest('.case-foot')?'footer':'page'})});
 document.addEventListener('click',function(e){var b=e.target.closest('.play-disc');if(!b)return;var ph=b.closest('.phone'),id=ph.getAttribute('data-y');
 var box=ph.querySelector('.phone-v'),v=box.querySelector('video');if(!v){v=document.createElement('video');v.src='/media/'+id+'.mp4';v.playsInline=true;box.appendChild(v)}v.controls=true;ph.classList.add('is-playing');var pl=v.play();pl&&pl['catch'](function(){});if(window.gtag)gtag('event','video_play',{video:id});});
 </script>

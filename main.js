@@ -99,7 +99,7 @@
   const closeLightbox = () => { lb.hidden = true; lbStage.innerHTML = ''; if (cs.hidden) lenis?.start(); if (lbReturn && lbReturn.focus) lbReturn.focus({ preventScroll: true }); };
   // which hire buttons people press, so enquiries can be traced to the button that started them
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || !window.gtag) return; const h = a.getAttribute('href');
-    if (h.startsWith('/contact/') || h === '#contact' || a.classList.contains('lb-wa') || a.classList.contains('fab')) gtag('event', 'hire_click', { video: a.closest('.lightbox') && lbItem ? lbItem.slug : undefined, where: a.closest('.lightbox') ? 'video_player' : a.closest('#contact') ? 'contact_section' : a.closest('#work') ? 'work' : a.closest('#cover') ? 'cover' : a.classList.contains('fab') ? 'floating_button' : 'other' }); });
+    if (h.startsWith('/contact/') || h === '#contact' || a.classList.contains('lb-wa') || a.classList.contains('fab')) gtag('event', 'hire_click', { video: a.closest('.lightbox') && lbItem ? lbItem.slug : undefined, where: a.closest('.lightbox') ? 'video_player' : a.closest('#contact') ? 'contact_section' : a.closest('#work') ? 'work' : a.closest('#cover') ? 'cover' : a.classList.contains('fab') ? 'floating_button' : a.classList.contains('pack') ? 'package' : 'other' }); });
   window.__openProject = (id) => { const pr = byId(id); if (pr) openLightbox(pr); };
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) window.__openProject(b.dataset.open); });
   $('.lb-close').addEventListener('click', closeLightbox);
@@ -646,7 +646,7 @@
   /* ---------- contact ---------- */
   (() => {
     const tape = $('.tape'), stub = $('.tape-stub'), box = $('.qr');
-    const makeQR = () => { if (typeof qrcode !== 'function') return; const q = qrcode(0, 'M'); q.addData(stub.href); q.make(); box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); const svg = $('svg', box); if (svg) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'QR code linking to the resume'); } }
+    const makeQR = () => { if (typeof qrcode !== 'function') return; const q = qrcode(0, 'M'); q.addData('https://nirajvisuals.in/contact/'); q.make(); box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); const svg = $('svg', box); if (svg) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'QR code linking to the enquiry form'); } }
     new IntersectionObserver((es, io) => { if (!es[0].isIntersecting) return; io.disconnect(); const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; sc.onload = makeQR; document.head.appendChild(sc); }, { rootMargin: '100% 0px' }).observe(tape);
     const eject = () => { if (tape.classList.contains('ejected')) return; tape.classList.add('ejected'); setTimeout(() => tape.classList.remove('ejected'), 2600); };
     stub.addEventListener('click', eject);
